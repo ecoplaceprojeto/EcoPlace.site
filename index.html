@@ -137,7 +137,7 @@ a:focus-visible,button:focus-visible,label:focus-within,[tabindex]:focus-visible
   <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="sheet"><i></i><i></i></button>
   <i class="prog" aria-hidden="true"></i>
 </header>
-<div class="sheet" id="sheet" hidden>
+<div class="sheet" id="sheet" hidden data-lenis-prevent>
   <a href="#recursos" data-go>Recursos</a><a href="#pontos" data-go>Pontos e carteira</a><a href="#beneficios" data-go>Benefícios</a><a href="#zoom" data-go>De perto</a><a href="#como" data-go>Como funciona</a><a href="#separe" data-go>Separe certo</a><a href="#galeria" data-go>Galeria</a><a href="#telas" data-go>Telas</a><a href="#duvidas" data-go>Dúvidas</a><a href="#lancamento" data-go>Lançamento</a>
   <a class="sh-ig" href="https://www.instagram.com/ecoplace.mga/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-insta"/></svg>@ecoplace.mga</a>
   <p>EcoPlace. Cada atitude transforma o futuro.</p>
@@ -899,7 +899,8 @@ $$('[data-slot]').forEach(slot => {
 let lenis = null;
 if (!RM && window.Lenis) {
   try {
-    lenis = ECO.lenis = new Lenis({ lerp: .085, smoothWheel: true, wheelMultiplier: .95 });
+    /* Rolagem suave no mouse e no toque: o gesto tem inércia curta e o site desliza devagar até parar */
+    lenis = ECO.lenis = new Lenis({ lerp: .07, smoothWheel: true, wheelMultiplier: .8, syncTouch: true, syncTouchLerp: .06, touchInertiaMultiplier: 16, touchMultiplier: .9 });
     if (G) { lenis.on('scroll', ScrollTrigger.update); G.ticker.add(t => lenis.raf(t * 1000)); G.ticker.lagSmoothing(0); }
     else { const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
   } catch (e) { lenis = null; }
