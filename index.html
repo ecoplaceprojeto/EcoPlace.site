@@ -314,6 +314,7 @@ a:focus-visible,button:focus-visible,label:focus-within,[tabindex]:focus-visible
 .dk .ft h2{color:var(--on)}.dk .lead{color:var(--on2)}.dk .tag{color:var(--g3)}.dk .tag .ico{background:rgba(143,211,166,.15);color:var(--g3)}.dk .ticks .ico{background:var(--g5)}
 .dk .cb{background:#17573a;color:var(--on);border-color:rgba(255,255,255,.08)}.dk .cb .ico{background:var(--g3);color:var(--g9)}
 @media (max-width:1240px){.c1{right:calc(50% + 70px)}.c2{left:calc(50% + 80px)}.c3{right:calc(50% + 60px)}}
+.feat.r .c2{left:auto;right:-8px}
 @media (max-width:1000px){.call{display:none}}
 @media (max-width:760px){
   .feat{min-height:0;padding:12vh 0}
@@ -330,7 +331,7 @@ a:focus-visible,button:focus-visible,label:focus-within,[tabindex]:focus-visible
     <div class="ft">
       <p class="tag"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Mapa de coleta</p>
       <h2 class="rl">Encontre onde reciclar, perto de você.</h2>
-      <p class="lead">O mapa do EcoPlace mostra os pontos de coleta ao seu redor. Você abre o app e já sabe para onde levar seus recicláveis.</p>
+      <p class="lead">O mapa do EcoPlace mostra os pontos de coleta ao seu redor e avisa quando algum está fora de funcionamento. Você abre o app e já sabe para onde levar seus recicláveis.</p>
       <ul class="ticks">
         <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Pontos de coleta direto no mapa</li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Distância, horário e resíduos aceitos de cada ponto</li>
@@ -358,7 +359,7 @@ a:focus-visible,button:focus-visible,label:focus-within,[tabindex]:focus-visible
       </ul>
     </div>
     <div class="fp">
-      <div class="slot" data-slot="cabines" data-name="Ecopontos"><div class="slot-in"><img alt="" hidden><div class="ph"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><b>Foto do celular aqui</b><span>Cabines</span></div></div><label class="swap"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg>Trocar foto<input type="file" accept="image/*" hidden></label><button class="rm" type="button">Remover</button></div>
+      <div class="slot" data-slot="cabines" data-name="Ecopontos"><div class="slot-in"><img alt="" hidden><div class="ph"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><b>Foto do celular aqui</b><span>Ecopontos</span></div></div><label class="swap"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg>Trocar foto<input type="file" accept="image/*" hidden></label><button class="rm" type="button">Remover</button></div>
       <span aria-hidden="true" class="call c1"><span class="cb"><svg class="ico"><use href="#i-booth"/></svg>Horário de funcionamento</span></span>
       <span aria-hidden="true" class="call c2"><span class="cb"><svg class="ico"><use href="#i-check"/></svg>Resíduos aceitos</span></span>
     </div>
@@ -393,7 +394,7 @@ a:focus-visible,button:focus-visible,label:focus-within,[tabindex]:focus-visible
       <ul class="ticks">
         <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Pontos por quilo, de acordo com o material</li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Metal, óleo de cozinha, plástico, baterias e papel</li>
-        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Acompanhe tudo o que você já ganhou</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Aviso no celular quando os pontos chegam</li>
       </ul>
     </div>
     <div class="fp">
@@ -471,7 +472,7 @@ a:focus-visible,button:focus-visible,label:focus-within,[tabindex]:focus-visible
       <div>
         <p class="kick"><svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg>Benefícios</p>
         <h2 class="rl sec-t">Seus pontos vão virar benefícios.</h2>
-        <p class="sub rv">Junte pontos reciclando e troque por descontos e cupons em lojas parceiras, direto pela carteira do app.</p>
+        <p class="sub rv">Junte pontos reciclando e troque por descontos e cupons em lojas parceiras, ou use para abater impostos como IPTU, IPVA e ISS, direto pela carteira do app.</p>
         <p class="ben-note rv"><span class="soon-tag">Em breve</span>Os parceiros vão ser anunciados no Instagram @ecoplace.mga.</p>
       </div>
       <div class="slot" data-slot="beneficios" data-name="Tela de benefícios do EcoPlace"><div class="slot-in"><img alt="" hidden><div class="ph"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><b>Foto do celular aqui</b><span>Benefícios</span></div></div><label class="swap"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg>Trocar foto<input type="file" accept="image/*" hidden></label><button class="rm" type="button">Remover</button></div>
@@ -670,7 +671,7 @@ a:focus-visible,button:focus-visible,label:focus-within,[tabindex]:focus-visible
 <section class="gal2" id="galeria">
   <div class="in">
     <h2 class="rl sec-t">Galeria EcoPlace</h2>
-    <p class="sub rv">Mais telas do app em detalhe, do login às configurações.</p>
+    <p class="sub rv">Mais telas do app em detalhe, da senha às notificações.</p>
         <div class="gg"><div class="ggrid" id="ggrid"></div></div>
   </div>
 </section>
@@ -839,7 +840,7 @@ function drawSym(g, id, x, y, size, color) {
 }
 ECO.rr = rr; ECO.drawSym = drawSym;
 /* Telas que aparecem no iPhone 3D: abertura, "Reciclar nunca foi tão simples" e "Em breve" */
-ECO.SHOTS3D = ['img/telas/abertura.webp', 'img/telas/mapa.webp', 'img/telas/inicio.webp'];
+ECO.SHOTS3D = ['img/telas/abertura.png', 'img/telas/mapa.png', 'img/telas/inicio.png'];
 ECO.ready = new Promise(res => {
   const done = () => res();
   setTimeout(done, 2500);
@@ -847,11 +848,11 @@ ECO.ready = new Promise(res => {
 });
 
 /* ---------- Galeria de fotos (12 espaços em mosaico) ---------- */
-const GSH = [['Entrar e criar conta', 2, 4], ['Dicas: um hábito de cada vez', 1, 4], ['Benefícios para trocar pontos', 1, 2], ['Configurações e aparência', 1, 2], ['Histórico de reciclagem e de uso', 2, 3], ['Constância e impacto', 1, 3], ['Editar perfil', 1, 3], ['Carteira de pontos', 2, 2], ['Convide um amigo', 1, 2], ['Avaliações dos ecopontos', 1, 2], ['Boas-vindas', 1, 3], ['Mapa, ecopontos, perfil e pontos', 3, 3]];
+const GSH = [['Boas-vindas e recuperar senha', 2, 4], ['Dicas: um hábito de cada vez', 1, 4], ['Descontos em parceiros', 1, 2], ['Acessibilidade', 1, 2], ['Use seus pontos: parceiros ou imposto', 2, 3], ['Constância e impacto', 1, 3], ['Editar perfil', 1, 3], ['Carteira de pontos', 2, 2], ['Notificações', 1, 2], ['Avaliações dos ecopontos', 1, 2], ['Informações da conta', 1, 3], ['Dicas, pontos, imposto e mais', 3, 3]];
 $('#ggrid').innerHTML = GSH.map((s, i) => `<div class="gi${s[1] === 3 ? ' m1' : ''}" style="--c:${s[1]};--r:${s[2]}" data-slot="gal-${i + 1}" data-name="${s[0]}" data-i="${i}"><div class="gw"><div class="gm"><img alt="" hidden><div class="ph"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg><b>Foto ${i + 1}</b></div></div><label class="swap"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg>Trocar<input type="file" accept="image/*" hidden></label><button class="rm" type="button">Remover</button></div></div>`).join('');
 
 /* ---------- Telas (carrossel) ---------- */
-const TELAS = [['splash', 'Abertura', 'Boas-vindas ao app'], ['mapa', 'Mapa de coleta', 'Ecopontos perto de você'], ['ecoponto', 'Ecoponto', 'Horários, resíduos aceitos e fotos'], ['home', 'Início', 'Carteira e atalho para a coleta'], ['valor', 'Pontos', 'Quanto vale cada material'], ['carteira', 'Carteira', 'Saldo, histórico e benefícios'], ['perfil', 'Perfil', 'Seus quilos reciclados']];
+const TELAS = [['splash', 'Abertura', 'Boas-vindas ao app'], ['home', 'Início', 'Carteira e atalhos do dia'], ['mapa', 'Mapa de coleta', 'Ecopontos de Maringá no mapa'], ['mapa3d', 'Status do ponto', 'Saiba se o ponto está funcionando'], ['ecoponto', 'Ecoponto', 'Horários, resíduos aceitos e fotos'], ['avaliacoes', 'Avaliações', 'Notas de quem já foi'], ['valor', 'Pontos', 'Quanto vale cada material'], ['carteira', 'Carteira', 'Saldo e pontos do mês'], ['uso', 'Benefícios', 'Como usar seus pontos'], ['parceiros', 'Parceiros', 'Descontos e cupons'], ['imposto', 'Imposto', 'IPTU, IPVA e ISS com pontos'], ['perfil', 'Perfil', 'Seus quilos reciclados'], ['config', 'Configurações', 'Claro, escuro ou automático'], ['dicas', 'Dicas', 'Um hábito de cada vez']];
 const row = $('#galRow');
 row.innerHTML = TELAS.map(t => `<figure class="shot"><div class="frame" data-slot="tela-${t[0]}" data-name="tela ${t[1]} do EcoPlace"><img alt="" hidden><div class="ph"></div><label class="swap"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg>Trocar foto<input type="file" accept="image/*" hidden></label><button class="rm" type="button">Remover</button></div><figcaption><b>${t[1]}</b><span>${t[2]}</span></figcaption></figure>`).join('');
 function encodeImg(file, max, cb) {
@@ -860,8 +861,8 @@ function encodeImg(file, max, cb) {
     const r = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
     c.width = Math.round(im.naturalWidth * r); c.height = Math.round(im.naturalHeight * r);
     c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
-    let d = c.toDataURL('image/jpeg', .86);
-    if (/png|webp|gif/.test(file.type)) { const w = c.toDataURL('image/webp', .86); d = w.indexOf('data:image/webp') === 0 ? w : c.toDataURL('image/png'); }
+    let d = c.toDataURL('image/jpeg', .92);
+    if (/png|gif/.test(file.type)) d = c.toDataURL('image/png');
     cb(d);
   };
   im.onerror = () => URL.revokeObjectURL(url);
@@ -873,24 +874,33 @@ $('#galNext').addEventListener('click', () => row.scrollBy({ left: stepW(), beha
 row.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); row.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * stepW(), behavior: 'smooth' }); } });
 
 /* ---------- Espaços de foto ----------
-   Para fixar uma foto para todo mundo, cole a imagem (data URI) no nome do espaço. */
-/* Cada espaço lê a imagem da pasta img/. Para trocar uma foto, substitua o arquivo mantendo o mesmo nome. */
-const PHOTOS = { destaque: 'img/recursos/destaque.webp', 'zoom-main': 'img/zoom/principal.webp', beneficios: 'img/recursos/beneficios.webp' };
-Object.entries({ mapa: 'mapa', cabines: 'ecopontos', caminhao: 'caminhao', pontos: 'pontos', carteira: 'carteira', perfil: 'perfil' }).forEach(([k, f]) => PHOTOS[k] = 'img/recursos/' + f + '.webp');
-for (let i = 1; i <= 4; i++) PHOTOS['zoom-' + i] = 'img/zoom/detalhe-' + i + '.webp';
-for (let i = 1; i <= 12; i++) PHOTOS['gal-' + i] = 'img/galeria/' + String(i).padStart(2, '0') + '.webp';
-const TELA_ARQ = { splash: 'abertura', mapa: 'mapa', ecoponto: 'ecoponto', home: 'inicio', valor: 'pontos', carteira: 'carteira', perfil: 'perfil' };
-TELAS.forEach(t => PHOTOS['tela-' + t[0]] = 'img/telas/' + TELA_ARQ[t[0]] + '.webp');
+   Imagens em alta resolução (sem WebP). Cada item: [arquivo grande, largura, altura, cópias menores].
+   As cópias menores têm o mesmo nome com -640, -1280 ou -1920 no fim; o navegador escolhe a que fica nítida na tela de quem visita.
+   Se trocar um arquivo grande, apague as cópias menores dele: sem elas o site usa o arquivo grande. */
+const PHOTOS = {"tela-splash": ["img/telas/abertura.png", 1179, 2556, [640]], "tela-home": ["img/telas/inicio.png", 1179, 2556, [640]], "tela-mapa": ["img/telas/mapa.png", 1179, 2556, [640]], "tela-mapa3d": ["img/telas/status-do-ponto.png", 1179, 2556, [640]], "tela-ecoponto": ["img/telas/ecoponto.png", 1179, 2556, [640]], "tela-avaliacoes": ["img/telas/avaliacoes.png", 1179, 2556, [640]], "tela-valor": ["img/telas/pontos.png", 1179, 2556, [640]], "tela-carteira": ["img/telas/carteira.png", 1179, 2556, [640]], "tela-uso": ["img/telas/beneficios.png", 1179, 2556, [640]], "tela-parceiros": ["img/telas/parceiros.png", 1179, 2556, [640]], "tela-imposto": ["img/telas/imposto.png", 1179, 2556, [640]], "tela-perfil": ["img/telas/perfil.png", 1179, 2556, [640]], "tela-config": ["img/telas/configuracoes.png", 1179, 2556, [640]], "tela-dicas": ["img/telas/dicas.png", 1179, 2556, [640]], "mapa": ["img/recursos/mapa.png", 1800, 2250, [640, 1280]], "cabines": ["img/recursos/ecopontos.png", 1800, 2250, [640, 1280]], "caminhao": ["img/recursos/caminhao.png", 1800, 2250, [640, 1280]], "pontos": ["img/recursos/pontos.png", 1800, 2250, [640, 1280]], "carteira": ["img/recursos/carteira.png", 1800, 2250, [640, 1280]], "perfil": ["img/recursos/perfil.png", 1800, 2250, [640, 1280]], "beneficios": ["img/recursos/beneficios.png", 1800, 2250, [640, 1280]], "destaque": ["img/recursos/destaque.jpg", 3840, 2160, [640, 1280, 1920]], "zoom-main": ["img/zoom/principal.jpg", 3840, 2160, [640, 1280, 1920]], "zoom-1": ["img/zoom/detalhe-1.png", 1060, 1413, [640]], "zoom-2": ["img/zoom/detalhe-2.jpg", 1400, 1400, [640]], "zoom-3": ["img/zoom/detalhe-3.png", 1100, 825, [640]], "zoom-4": ["img/zoom/detalhe-4.png", 1058, 1410, [640]], "gal-1": ["img/galeria/01.jpg", 2200, 2200, [640, 1280]], "gal-2": ["img/galeria/02.png", 1179, 2556, [640]], "gal-3": ["img/galeria/03.jpg", 1500, 1500, [640]], "gal-4": ["img/galeria/04.jpg", 1500, 1500, [640]], "gal-5": ["img/galeria/05.jpg", 2400, 1790, [640, 1280, 1920]], "gal-6": ["img/galeria/06.jpg", 1400, 2140, [640]], "gal-7": ["img/galeria/07.jpg", 1400, 2140, [640]], "gal-8": ["img/galeria/08.jpg", 2480, 1200, [640, 1280, 1920]], "gal-9": ["img/galeria/09.jpg", 1500, 1500, [640]], "gal-10": ["img/galeria/10.jpg", 1500, 1500, [640]], "gal-11": ["img/galeria/11.jpg", 1400, 2140, [640]], "gal-12": ["img/galeria/12.jpg", 3840, 1880, [640, 1280, 1920]]};
 /* Benefícios: coloque as fotos em img/beneficios com estes nomes (jpg, jpeg, png ou webp) que elas aparecem sozinhas */
 ['mercado', 'farmacia', 'petshop', 'mais'].forEach((n, i) => PHOTOS['ben-' + (i + 1)] = ['jpg', 'jpeg', 'png', 'webp'].map(e => 'img/beneficios/' + n + '.' + e));
+const isEntry = e => Array.isArray(e) && typeof e[1] === 'number';
 function showPhoto(slot, data) {
-  const img = $('img', slot), list = Array.isArray(data) ? data.slice() : (data ? [data] : []);
+  const img = $('img', slot), list = data == null ? [] : (Array.isArray(data) && !isEntry(data) ? data.slice() : [data]);
+  const clearSet = () => { img.removeAttribute('srcset'); img.removeAttribute('sizes'); };
   const next = () => {
-    const u = list.shift();
+    const u = list.shift(); clearSet();
     if (!u) { img.onerror = null; img.removeAttribute('src'); img.alt = ''; img.hidden = true; slot.classList.remove('has'); return; }
-    img.loading = 'lazy'; img.decoding = 'async'; img.hidden = false; img.alt = slot.dataset.name; slot.classList.add('has'); img.src = u;
+    img.loading = 'lazy'; img.decoding = 'async'; img.hidden = false; img.alt = slot.dataset.name; slot.classList.add('has');
+    if (isEntry(u) && u[3].length) {
+      /* largura que a foto ocupa na tela: o navegador multiplica pela densidade da tela e baixa a cópia certa */
+      const [src, w, h, vs] = u, r = slot.getBoundingClientRect(), fit = getComputedStyle(img).objectFit;
+      const need = r.width && r.height ? (fit === 'contain' ? Math.min(r.width, r.height * w / h) : Math.max(r.width, r.height * w / h)) : (r.width || innerWidth);
+      const dot = src.lastIndexOf('.'), base = src.slice(0, dot), ext = src.slice(dot);
+      img.sizes = Math.ceil(need) + 'px';
+      img.srcset = vs.map(v => base + '-' + v + ext + ' ' + v + 'w').concat(src + ' ' + w + 'w').join(', ');
+    }
+    img.src = isEntry(u) ? u[0] : u;
   };
-  img.onerror = next; next();
+  /* se uma cópia menor faltar, usa o arquivo grande; se ele faltar, tenta o próximo */
+  img.onerror = () => { if (img.hasAttribute('srcset')) clearSet(); else next(); };
+  next();
 }
 $$('[data-slot]').forEach(slot => {
   const key = slot.dataset.slot, k = 'eco-photo2-' + key; let d = null;
@@ -899,7 +909,7 @@ $$('[data-slot]').forEach(slot => {
   const inp = $('input', slot), rmb = $('.rm', slot);
   if (inp) inp.addEventListener('change', e => {
     const f = inp.files && inp.files[0]; inp.value = ''; if (!f) return;
-    encodeImg(f, 1100, data => { try { localStorage.setItem(k, data); } catch (err) { } showPhoto(slot, data); });
+    encodeImg(f, 1800, data => { try { localStorage.setItem(k, data); } catch (err) { } showPhoto(slot, data); });
   });
   if (rmb) rmb.addEventListener('click', e => { e.stopPropagation(); try { localStorage.removeItem(k); } catch (err) { } showPhoto(slot, PHOTOS[key]); });
 });
@@ -1131,7 +1141,7 @@ let rd = null;
 try { rd = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { cv.remove(); }
 
 if (rd) {
-  rd.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+  rd.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   rd.setClearColor(0x000000, 0);
   rd.toneMapping = THREE.ACESFilmicToneMapping; rd.toneMappingExposure = 1.0;
   const scene = new THREE.Scene();
@@ -1145,19 +1155,21 @@ if (rd) {
   const fill = new THREE.DirectionalLight(0xfff3e0, .9); fill.position.set(-4, -3, 6); scene.add(fill);
 
   /* ---------- Tela do iPhone: captura real + moldura + Dynamic Island ---------- */
-  const S3W = 640, S3H = 1335;
+  const S3W = 1200, S3H = 2503, SK = S3W / 640;
   function compose(img, c) {
     c.width = S3W; c.height = S3H;
-    const g = c.getContext('2d'), b = 13, aw = S3W - 2 * b, ah = S3H - 2 * b;
+    const g = c.getContext('2d'), b = Math.round(13 * SK), aw = S3W - 2 * b, ah = S3H - 2 * b;
+    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
     g.fillStyle = '#050605'; g.fillRect(0, 0, S3W, S3H);
-    g.save(); ECO.rr(g, b, b, aw, ah, 70); g.clip();
+    g.save(); ECO.rr(g, b, b, aw, ah, 70 * SK); g.clip();
     if (img) { const r = Math.max(aw / img.naturalWidth, ah / img.naturalHeight), w = img.naturalWidth * r, h = img.naturalHeight * r; g.drawImage(img, b + (aw - w) / 2, b + (ah - h) / 2, w, h); }
-    else { g.fillStyle = '#0a2c1e'; g.fillRect(b, b, aw, ah); ECO.drawSym(g, 'logo', S3W / 2 - 90, S3H / 2 - 90, 180); }
+    else { g.fillStyle = '#0a2c1e'; g.fillRect(b, b, aw, ah); ECO.drawSym(g, 'logo', S3W / 2 - 90 * SK, S3H / 2 - 90 * SK, 180 * SK); }
     g.restore();
-    g.fillStyle = '#000'; ECO.rr(g, S3W / 2 - 92, b + 18, 184, 52, 26); g.fill();
+    g.fillStyle = '#000'; ECO.rr(g, S3W / 2 - 92 * SK, b + 18 * SK, 184 * SK, 52 * SK, 26 * SK); g.fill();
     return c;
   }
-  const texs = ECO.SHOTS3D.map(() => { const t = new THREE.CanvasTexture(compose(null, document.createElement('canvas'))); t.anisotropy = 4; return t; });
+  const ANI = rd.capabilities.getMaxAnisotropy();
+  const texs = ECO.SHOTS3D.map(() => { const t = new THREE.CanvasTexture(compose(null, document.createElement('canvas'))); t.anisotropy = ANI; return t; });
   ECO.SHOTS3D.forEach((src, i) => { const im = new Image(); im.decoding = 'async'; im.onload = () => { compose(im, texs[i].image); texs[i].needsUpdate = true; }; im.src = src; });
   const scrM = new THREE.ShaderMaterial({
     uniforms: { tA: { value: texs[0] }, tB: { value: texs[0] }, p: { value: 0 }, glare: { value: .5 } },
