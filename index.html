@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="js-wait">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcoPlace | O app para sua reciclagem</title>
+<meta name="description" content="EcoPlace, o app para sua reciclagem: ecopontos no mapa, pontos por quilo reciclado e benefícios. Em breve, começando por Maringá.">
+<meta property="og:title" content="EcoPlace | O app para sua reciclagem">
+<meta property="og:description" content="Ecopontos no mapa, pontos por quilo reciclado e benefícios. Em breve, começando por Maringá.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ecoplaceprojeto.github.io/EcoPlace.site/">
+<meta property="og:image" content="https://ecoplaceprojeto.github.io/EcoPlace.site/img/marca/previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ecoplaceprojeto.github.io/EcoPlace.site/img/marca/previa.jpg">
+<link rel="canonical" href="https://ecoplaceprojeto.github.io/EcoPlace.site/">
+<meta name="theme-color" content="#0f3d2a">
+<link rel="icon" type="image/png" href="img/marca/logo-64.png">
+<link rel="apple-touch-icon" href="img/marca/logo-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Outfit:wght@500;600;700;800&display=swap">
+<style>
+/* VOICE: fresco, premium e calmo, no ritmo de uma apresentação de produto
+   IDEA: a jornada da reciclagem contada por um iPhone cinza que entra e sai com o scroll
+   PICTURE: iPhone 3D real (glTF) na abertura e no lançamento; folhas 3D com profundidade de campo ao fundo
+   COLOUR and TYPE: verde-floresta, verde-folha, bege e branco; Outfit 800 nos títulos, DM Sans no texto
+   LAYOUT: faixas inteiras alternando branco, bege e verde-escuro; fotos ao lado dos textos; galeria em mosaico */
+:root{color-scheme:light;--w:#fff;--be:#f2ebdd;--cr:#faf6ee;--g9:#0a2c1e;--g8:#0f3d2a;--g7:#155a3c;--g6:#1f7a4d;--g5:#2e9c5f;--g3:#8fd3a6;--g1:#e1f3e6;--ink:#10261b;--ink2:#4b5f53;--on:#f4ecdf;--on2:#bcd2c2;--r:28px;--e:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden}html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+body{margin:0;background:var(--w);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;margin:0;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+p,figure{margin:0}a{color:inherit}button{font:inherit}
+.ico{width:1em;height:1em;flex:none}
+.in{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:0 max(5vw,20px)}
+#gl{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:1;pointer-events:none}
+.stop{position:absolute;left:0;width:1px;height:0}
+.js-wait .hide-wait{visibility:hidden}
+a:focus-visible,button:focus-visible,label:focus-within,[tabindex]:focus-visible{outline:3px solid var(--g5);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>setTimeout(function(){document.documentElement.classList.remove('js-wait')},3500)</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo" viewBox="0 0 64 64"><path fill="#1f7a4d" d="M32 2a30 30 0 1 1 0 60a30 30 0 1 1 0-60z"/><path fill="#fff" d="M30.5 47C20.5 46 13.5 37.5 14.5 23.5c11.5.5 18 9.5 16 23.5z"/><path fill="#fff" d="M33.5 47c.5-16 8.5-26.5 20.5-27.5 1 15.5-7.5 26-20.5 27.5z"/><path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" d="M32 52.5V44"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s6.5-5.8 6.5-11.5a6.5 6.5 0 1 0-13 0c0 5.7 6.5 11.5 6.5 11.5z"/><path d="M12 7.6a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 0 1 0-4.8z"/></symbol>
+  <symbol id="i-booth" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5h17"/><path d="M5.5 20.5V8.5L12 4l6.5 4.5v12"/><path d="M9.5 20.5v-5.5h5v5.5"/><path d="M9.5 10.5h5"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6h11v10h-11z"/><path d="M13.5 9.5h4l3.5 3.5v3h-7.5"/><path d="M7 19.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/><path d="M17 19.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h15a1 1 0 0 1 1 1v10.5a1 1 0 0 1-1 1H5.5A1.5 1.5 0 0 1 4 18z"/><path d="M4 7V6a1.5 1.5 0 0 1 1.5-1.5H16V7"/><path d="M15.5 13.2h2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M4.5 20.5c.6-3.6 3.8-6 7.5-6s6.9 2.4 7.5 6"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19.5C5 11 10.5 5 20 4.5c0 9-5.5 15-14 15z"/><path d="M5 19.5c2.5-4 6-7.5 10-9.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5h15v11h-9l-6 4z"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/><path d="M18 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/><path d="M8 18h7.5a3 3 0 0 0 0-6h-7a3 3 0 0 1 0-6H16"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3.5h9a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-9a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4z"/><path d="M12 15.8a3.8 3.8 0 1 0 0-7.6 3.8 3.8 0 0 0 0 7.6z"/><path d="M17.2 6.8h.01"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M4 16l5-5 4 4 2.5-2.5L20 17"/><path d="M15.5 9.5h.01"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><path d="M12 14.6a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/><path d="M2.5 20c.5-3.4 3.2-5.5 6.5-5.5s6 2.1 6.5 5.5"/><path d="M16 4.3a3.5 3.5 0 0 1 0 6.4"/><path d="M18 14.8c2 .7 3.2 2.5 3.5 5.2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 2.5h9a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2z"/><path d="M10.5 5h3"/></symbol>
+  <symbol id="i-bin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5h14l-1.2 12.5H6.2z"/><path d="M3.5 7.5h17"/><path d="M9.5 7.5V4.5h5v3"/><path d="M10 11.5v5"/><path d="M14 11.5v5"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13z"/><path d="M20 20l-4.8-4.8"/><path d="M10.5 8v5"/><path d="M8 10.5h5"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5.5"/><path d="M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11h15v9.5h-15z"/><path d="M3 7.5h18V11H3z"/><path d="M12 7.5v13"/><path d="M12 7.5C10 4 6.5 4 6.5 6.2 6.5 7.5 9 7.5 12 7.5z"/><path d="M12 7.5c2-3.5 5.5-3.5 5.5-1.3 0 1.3-2.5 1.3-5.5 1.3z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16"/><path d="M4 16h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></symbol>
+</svg>
+
+<style>
+.nav{position:fixed;top:14px;left:50%;translate:-50% 0;z-index:50;width:min(1240px,calc(100% - 28px));display:flex;align-items:center;gap:12px;padding:8px 8px 8px 12px;border-radius:999px;border:1px solid transparent;color:var(--ink);transition:width .8s var(--e),background .5s,border-color .5s,box-shadow .5s,color .4s,transform .7s var(--e)}
+.nav.scrolled{width:min(1080px,calc(100% - 24px));background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-color:rgba(16,38,27,.08);box-shadow:0 18px 40px -26px rgba(10,44,30,.55)}
+.nav.dark.scrolled,.nav.menu{background:rgba(9,36,24,.78);border-color:rgba(244,236,223,.12);color:var(--on)}
+.nav.hide{transform:translateY(-140%)}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font:800 22px Outfit,sans-serif;letter-spacing:-.035em}
+.brand img{width:38px;height:38px;transition:transform .9s var(--e)}
+.brand:hover img{transform:rotate(-16deg) scale(1.07)}
+.w1{color:var(--g8);transition:color .4s}.w2{color:var(--g5);transition:color .4s}
+.nav.dark .w1,.nav.menu .w1{color:var(--on)}.nav.dark .w2,.nav.menu .w2{color:var(--g3)}
+.links{position:relative;display:flex;gap:2px;margin-left:auto;padding:4px;border-radius:999px}
+.links a{position:relative;z-index:1;padding:9px 15px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:500;color:var(--ink2);transition:color .35s}
+.links a:hover,.links a.on{color:var(--g8)}
+.nav.dark .links a{color:var(--on2)}.nav.dark .links a:hover,.nav.dark .links a.on{color:var(--g9)}
+.pill{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--g1);opacity:0;transition:left .6s var(--e),width .6s var(--e),opacity .35s,background .4s}
+.nav.dark .pill{background:var(--g3)}
+.ig-btn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--g7);border:1px solid rgba(16,38,27,.12);transition:background .35s,color .35s,border-color .35s}
+.ig-btn .ico{width:21px;height:21px}
+.ig-btn:hover{background:var(--g6);color:#fff;border-color:var(--g6)}
+.nav.dark .ig-btn,.nav.menu .ig-btn{color:var(--on);border-color:rgba(244,236,223,.22)}
+.soon-btn{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--g8);color:#fff;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;transition:background .4s,color .4s}
+.soon-btn:hover{background:var(--g6)}
+.nav.dark .soon-btn,.nav.menu .soon-btn{background:var(--on);color:var(--g9)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--g3);flex:none;animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(143,211,166,.75)}70%,100%{box-shadow:0 0 0 10px rgba(143,211,166,0)}}
+.menu-btn{display:none;position:relative;width:44px;height:44px;border-radius:50%;border:0;background:var(--g1);cursor:pointer}
+.menu-btn i{position:absolute;left:13px;right:13px;height:2px;border-radius:2px;background:var(--g8);transition:transform .5s var(--e),top .5s var(--e),background .4s}
+.menu-btn i:first-child{top:17px}.menu-btn i:last-child{top:25px}
+.nav.menu .menu-btn{background:rgba(244,236,223,.14)}.nav.menu .menu-btn i{background:var(--on)}
+.nav.menu .menu-btn i:first-child{top:21px;transform:rotate(45deg)}.nav.menu .menu-btn i:last-child{top:21px;transform:rotate(-45deg)}
+.prog{position:absolute;left:28px;right:28px;bottom:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--g5),var(--g3));transform-origin:0 50%;transform:scaleX(0);opacity:0;transition:opacity .4s}
+.nav.scrolled .prog{opacity:1}
+.sheet{position:fixed;inset:0;z-index:49;display:flex;flex-direction:column;justify-content:center;padding:96px 28px 28px;background:var(--g9);color:var(--on);overflow-y:auto}
+.sheet[hidden]{display:none}
+.sheet a{font:700 clamp(26px,8vw,38px)/1.2 Outfit,sans-serif;letter-spacing:-.02em;text-decoration:none;padding:5px 0;color:var(--on)}
+.sheet a:hover{color:var(--g3)}
+.sheet .sh-ig{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font:600 17px "DM Sans",sans-serif;color:var(--g3)}
+.sheet .sh-ig .ico{width:22px;height:22px}
+.sheet p{margin-top:14px;color:var(--on2);font-size:15px}
+.totop{position:fixed;right:22px;bottom:22px;z-index:55;width:58px;height:58px;border-radius:50%;border:0;padding:0;background:var(--g8);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 18px 36px -16px rgba(10,44,30,.7);opacity:0;transform:translateY(24px) scale(.8);pointer-events:none;transition:opacity .5s var(--e),transform .6s var(--e),background .3s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{background:var(--g6)}
+.totop.lt{background:var(--on);color:var(--g9)}.totop.lt:hover{background:#fff}.totop.lt .trk{stroke:rgba(10,44,30,.14)}.totop.lt .bar{stroke:var(--g6)}
+.totop>.ico{position:relative;width:22px;height:22px;transition:transform .5s var(--e)}
+.totop:hover>.ico{transform:translateY(-3px)}
+.totop .ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.totop .ring circle{fill:none;stroke-width:2.5}
+.totop .trk{stroke:rgba(255,255,255,.15)}.totop .bar{stroke:var(--g3);stroke-linecap:round;stroke-dasharray:157;stroke-dashoffset:157}
+.cur{position:fixed;left:0;top:0;z-index:60;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--g5);pointer-events:none;opacity:0;transition:width .35s var(--e),height .35s var(--e),margin .35s var(--e),opacity .3s}
+.cur.on{opacity:.85}.cur.big{width:56px;height:56px;margin:-28px 0 0 -28px;opacity:.22}
+@media (hover:none),(pointer:coarse){.cur{display:none}}
+@media (max-width:1020px){.links,.ig-btn{display:none}.menu-btn{display:block}.soon-btn{margin-left:auto}}
+@media (max-width:420px){.soon-btn{padding:0 14px}.brand{font-size:19px}.brand img{width:34px;height:34px}.totop{right:16px;bottom:16px;width:52px;height:52px}}
+</style>
+<header class="nav" id="nav">
+  <a class="brand" href="#top" data-go aria-label="EcoPlace, voltar ao início"><img src="img/marca/logo.png" alt="" width="38" height="38"><span><span class="w1">Eco</span><span class="w2">Place</span></span></a>
+  <nav class="links" aria-label="Seções">
+    <i class="pill" aria-hidden="true"></i><a href="#recursos" data-go>Recursos</a><a href="#beneficios" data-go>Benefícios</a><a href="#como" data-go>Como funciona</a><a href="#galeria" data-go>Galeria</a><a href="#duvidas" data-go>Dúvidas</a>
+  </nav>
+  <a class="ig-btn" href="https://www.instagram.com/ecoplace.mga/" target="_blank" rel="noopener" aria-label="Instagram @ecoplace.mga"><svg class="ico" aria-hidden="true"><use href="#i-insta"/></svg></a>
+  <a class="soon-btn" href="#lancamento" data-go><span class="dot"></span>Em breve</a>
+  <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="sheet"><i></i><i></i></button>
+  <i class="prog" aria-hidden="true"></i>
+</header>
+<div class="sheet" id="sheet" hidden>
+  <a href="#recursos" data-go>Recursos</a><a href="#pontos" data-go>Pontos e carteira</a><a href="#beneficios" data-go>Benefícios</a><a href="#zoom" data-go>De perto</a><a href="#como" data-go>Como funciona</a><a href="#separe" data-go>Separe certo</a><a href="#galeria" data-go>Galeria</a><a href="#telas" data-go>Telas</a><a href="#duvidas" data-go>Dúvidas</a><a href="#lancamento" data-go>Lançamento</a>
+  <a class="sh-ig" href="https://www.instagram.com/ecoplace.mga/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-insta"/></svg>@ecoplace.mga</a>
+  <p>EcoPlace. Cada atitude transforma o futuro.</p>
+</div>
+<button class="totop" type="button" aria-label="Voltar ao topo"><svg class="ring" viewBox="0 0 58 58" aria-hidden="true"><circle class="trk" cx="29" cy="29" r="25"/><circle class="bar" cx="29" cy="29" r="25"/></svg><svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></button>
+<div class="cur" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<main>
+<style>
+.hero{position:relative;height:320vh;background:linear-gradient(180deg,#fff 0%,var(--cr) 40%,var(--be) 100%)}
+.hero-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;will-change:transform}
+.b1{width:60vw;height:60vw;left:-18vw;top:-8vh;background:radial-gradient(circle,rgba(143,211,166,.45),transparent 65%)}
+.b2{width:55vw;height:55vw;right:-16vw;top:28vh;background:radial-gradient(circle,rgba(226,210,182,.9),transparent 65%)}
+.b3{width:70vw;height:70vw;left:15vw;top:150vh;background:radial-gradient(circle,rgba(143,211,166,.35),transparent 65%)}
+.hero-st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.hero-a{text-align:center;padding-top:clamp(92px,13vh,140px)}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 13px;border-radius:999px;background:rgba(255,255,255,.8);border:1px solid rgba(16,38,27,.1);font-size:14px;font-weight:600;color:var(--g7)}
+.hero-t{font-size:clamp(60px,11.5vw,172px);font-weight:800;letter-spacing:-.055em;line-height:.95;color:var(--g8);margin:16px 0 8px;perspective:700px}
+.hero-s{font:600 clamp(20px,2.3vw,30px)/1.25 Outfit,sans-serif;color:var(--g6);letter-spacing:-.01em;min-height:1.25em}
+.hero-low{position:absolute;left:0;right:0;bottom:clamp(24px,6vh,60px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.hero-p{max-width:min(330px,28vw);color:var(--ink2)}
+.hint{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:14px;font-weight:500;color:var(--ink2)}
+.hint i{position:relative;width:22px;height:34px;border:2px solid currentColor;border-radius:12px;opacity:.7}
+.hint i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:currentColor;animation:wheel 1.8s infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero-low .ctas{flex-direction:column;align-items:flex-end}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.btn .ico{width:20px;height:20px}
+.pri{background:var(--g6);color:#fff;border:0;box-shadow:0 14px 30px -14px rgba(31,122,77,.8)}
+.pri:hover{background:var(--g7)}
+.ghost{background:rgba(255,255,255,.75);color:var(--ink);border:1px solid rgba(16,38,27,.14)}
+.ghost:hover{border-color:var(--g6);color:var(--g7)}
+.hero-x{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;gap:24px;opacity:0;visibility:hidden}
+.hero-x h2{max-width:min(380px,29vw);font-size:clamp(32px,4vw,56px);font-weight:700;color:var(--g8)}
+.hero-x p{max-width:min(300px,24vw);font-size:18px;color:var(--ink2);text-align:right}
+.nog .hero-x{display:none}
+@media (max-width:760px){
+  .hero-low{position:static;flex-direction:column;align-items:center;text-align:center;margin-top:16px;gap:18px}
+  .hero-p{max-width:34ch}.hint{display:none}
+  .hero-low .ctas{flex-direction:row;justify-content:center}
+  .btn{padding:0 20px;font-size:15px;min-height:48px}
+  .hero-x{flex-direction:column;justify-content:flex-start;padding-top:96px;text-align:center;gap:12px}
+  .hero-x h2,.hero-x p{max-width:none;text-align:center}
+  .hero-x p{font-size:16px}
+}
+@media (max-width:420px){.hero-low .ctas .ghost{display:none}}
+</style>
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+  <i class="stop" data-pose="heroA" style="top:50vh"></i>
+  <i class="stop" data-pose="heroB" style="top:130vh"></i>
+  <i class="stop" data-pose="heroC" style="top:210vh"></i>
+  <div class="hero-st">
+    <div class="in hero-a">
+      <p class="badge hide-wait"><span class="dot"></span>Em breve, começando por Maringá</p>
+      <h1 class="hero-t hide-wait" id="heroT">EcoPlace</h1>
+      <p class="hero-s hide-wait" id="heroS">Cada atitude transforma o futuro.</p>
+    </div>
+    <div class="in hero-low">
+      <div class="hide-wait">
+        <p class="hero-p">O app que mostra onde reciclar e transforma cada descarte em pontos. E em breve, o caminhão vai até você.</p>
+        <p class="hint"><i></i>Role para descobrir</p>
+      </div>
+      <div class="ctas hide-wait">
+        <a class="btn pri mag" href="#recursos" data-go>Conhecer o app<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn ghost mag" href="#lancamento" data-go>Acompanhar o lançamento</a>
+      </div>
+    </div>
+    <div class="in hero-x hero-m" aria-hidden="true">
+      <h2>Leve o EcoPlace no bolso.</h2>
+      <p>Tudo o que você precisa para reciclar, sempre com você.</p>
+    </div>
+    <div class="in hero-x hero-b" aria-hidden="true">
+      <h2>Reciclar nunca foi tão simples.</h2>
+      <p>Mapa, ecopontos, pontos e carteira. Tudo em um só app.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.dk{background:var(--g8);color:var(--on)}
+.mani{position:relative;min-height:140vh;display:flex;align-items:center;padding:20vh 0;overflow:clip}
+.mani .in{width:100%}
+.kick{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;color:var(--g6)}
+.kick .ico{width:20px;height:20px}
+.dk .kick{color:var(--g3)}
+.mani-t{font:600 clamp(28px,3.6vw,52px)/1.2 Outfit,sans-serif;letter-spacing:-.02em;max-width:min(980px,100%);margin-top:24px}
+.mani-t em{font-style:normal;color:var(--g3)}
+.mani-leaf{position:absolute;left:-12vw;bottom:-14vw;width:62vw;height:62vw;color:rgba(143,211,166,.07);pointer-events:none}
+@media (max-width:760px){.mani{min-height:120vh}.mani-leaf{width:110vw;height:110vw}}
+</style>
+<section class="mani dk" id="sobre" data-pose="out" data-dark>
+  <svg class="mani-leaf" aria-hidden="true"><use href="#i-leaf"/></svg>
+  <div class="in">
+    <p class="kick"><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg>Por que o EcoPlace existe</p>
+    <p class="mani-t scrub">Todo dia, muita coisa que poderia voltar a ser recurso vai parar no lugar errado. Não por falta de vontade, mas porque reciclar ainda parece difícil: onde levar, quando o caminhão passa, se vale a pena. <em>O EcoPlace nasceu para mudar isso.</em></p>
+  </div>
+</section>
+
+<style>
+.fint{position:relative;padding:16vh 0 14vh;text-align:center;background:var(--w)}
+.fint h2,.sec-t{font-size:clamp(40px,5.4vw,76px);font-weight:800;color:var(--g8)}
+.fint h2{max-width:900px;margin:0 auto}
+.sub{font-size:clamp(17px,1.5vw,20px);color:var(--ink2);max-width:600px;margin-top:18px}
+.fint .sub{margin-inline:auto}
+.slot{position:relative;height:min(560px,64vh);aspect-ratio:4/5;max-width:100%;margin:0 auto}
+.slot-in{position:absolute;inset:0;display:grid;place-items:center;border-radius:36px;border:2px dashed rgba(31,122,77,.32);background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(225,243,230,.65));overflow:hidden;will-change:transform}
+[data-slot] img{width:100%;height:100%;display:block;object-fit:contain}
+[data-slot] img[hidden]{display:none}
+.ph{display:grid;justify-items:center;gap:6px;padding:20px;text-align:center;color:var(--g7)}
+.ph .ico{width:72px;height:72px;padding:16px;border-radius:24px;background:var(--g6);color:#fff;margin-bottom:8px;box-shadow:0 18px 34px -18px rgba(31,122,77,.9)}
+.ph b{font:700 21px Outfit,sans-serif;color:var(--g8)}
+.ph span{font-size:15px;color:var(--ink2)}
+.has .ph{display:none}
+.slot.has .slot-in{border:0;background:none;border-radius:0}
+.slot.wide{height:auto;width:100%;max-width:1040px;aspect-ratio:16/9;margin-top:52px}
+.slot.wide img{object-fit:cover;border-radius:30px;box-shadow:0 40px 80px -40px rgba(10,44,30,.55)}
+.dk .slot-in{border-color:rgba(143,211,166,.35);background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(143,211,166,.06))}
+.dk .ph b{color:var(--on)}.dk .ph span{color:var(--on2)}.dk .ph .ico{background:var(--g5)}
+.swap,.rm{display:none}
+.editing .swap,.editing .rm{display:inline-flex}
+.swap{position:absolute;left:50%;bottom:18px;translate:-50% 0;z-index:4;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--g6);color:#fff;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
+.swap .ico{width:18px;height:18px}
+.rm{position:absolute;top:14px;right:14px;z-index:4;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;border:0;background:rgba(255,255,255,.94);color:var(--ink);font-size:13px;font-weight:600;cursor:pointer}
+@media (max-width:760px){.slot{height:auto;width:100%;max-width:420px}.slot.wide{aspect-ratio:4/3;margin-top:40px}}
+</style>
+<section class="fint" id="recursos">
+  <div class="in">
+    <h2 class="rl">Um app. Todo o ciclo da reciclagem.</h2>
+    <p class="sub rv">Do mapa à carteira, o EcoPlace acompanha cada passo. Role e conheça cada parte do app.</p>
+    <div class="slot wide" data-slot="destaque" data-name="o EcoPlace em destaque"><div class="slot-in"><img alt="" hidden><div class="ph"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><b>Foto do celular aqui</b><span>Imagem de destaque</span></div></div><label class="swap"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg>Trocar foto<input type="file" accept="image/*" hidden></label><button class="rm" type="button">Remover</button></div>
+  </div>
+</section>
+
+<style>
+.feat{position:relative;min-height:100vh;display:flex;align-items:center;padding:14vh 0;background:var(--w);overflow:hidden}
+@supports (overflow:clip){.feat{overflow:clip}}
+.feat .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;width:100%;align-items:center}
+.feat.r .ft{grid-column:2}.feat.r .fp{grid-column:1;grid-row:1}
+.bg-be{background:var(--be)}.bg-cr{background:var(--cr)}
+.ft{max-width:520px}
+.tag{display:inline-flex;align-items:center;gap:12px;font-weight:600;color:var(--g6);font-size:16px}
+.tag .ico{width:36px;height:36px;padding:8px;border-radius:12px;background:var(--g1);color:var(--g6)}
+.ft h2{font-size:clamp(36px,4.3vw,60px);font-weight:700;margin:18px 0;color:var(--g8)}
+.lead{font-size:clamp(17px,1.35vw,20px);color:var(--ink2);line-height:1.6}
+.ticks{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;align-items:center;font-weight:500}
+.ticks .ico{width:26px;height:26px;padding:5px;border-radius:50%;background:var(--g6);color:#fff}
+.fp{position:relative;height:min(72vh,640px);display:grid;place-items:center}
+.call{position:absolute;z-index:3;display:block}
+.cb{display:inline-flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:18px;background:rgba(255,255,255,.97);box-shadow:0 18px 40px -20px rgba(10,44,30,.5);font-weight:600;font-size:15px;white-space:nowrap;border:1px solid rgba(16,38,27,.06)}
+.cb .ico{width:32px;height:32px;padding:7px;border-radius:10px;background:var(--g6);color:#fff}
+.c1{top:12%;right:calc(50% + 120px)}.c2{top:44%;left:calc(50% + 130px)}.c3{bottom:12%;right:calc(50% + 100px)}
+.dk.feat{background:var(--g8)}
+.soon-tag{display:inline-block;vertical-align:middle;margin-left:6px;padding:4px 11px;border-radius:999px;background:var(--g8);color:#fff;font:700 12px/1.2 "DM Sans",sans-serif;letter-spacing:0;white-space:nowrap}
+.dk .soon-tag,.step.fin .soon-tag{background:#fff;color:var(--g8)}
+.ribbon{position:absolute;z-index:5;left:-12px;top:50%;width:calc(100% + 40vw);translate:0 -50%;transform-origin:0 50%;rotate:-7deg;overflow:hidden;background:#fff;color:var(--g8);padding:16px 0;box-shadow:0 24px 50px -20px rgba(0,0,0,.55);pointer-events:none}
+.rb-t{display:flex;width:max-content;gap:22px;font:800 clamp(24px,2.6vw,36px)/1 Outfit,sans-serif;letter-spacing:-.01em;text-transform:none;white-space:nowrap;animation:rb 18s linear infinite}
+.rb-t span{flex:none}
+@keyframes rb{to{transform:translateX(-50%)}}
+@media (max-width:760px){.ribbon{left:50%;width:130vw;translate:-50% -50%;transform-origin:50% 50%}}
+.dk .ft h2{color:var(--on)}.dk .lead{color:var(--on2)}.dk .tag{color:var(--g3)}.dk .tag .ico{background:rgba(143,211,166,.15);color:var(--g3)}.dk .ticks .ico{background:var(--g5)}
+.dk .cb{background:#17573a;color:var(--on);border-color:rgba(255,255,255,.08)}.dk .cb .ico{background:var(--g3);color:var(--g9)}
+@media (max-width:1240px){.c1{right:calc(50% + 70px)}.c2{left:calc(50% + 80px)}.c3{right:calc(50% + 60px)}}
+@media (max-width:1000px){.call{display:none}}
+@media (max-width:760px){
+  .feat{min-height:0;padding:12vh 0}
+  .feat .in{display:flex;flex-direction:column;gap:36px}
+  .fp{height:auto;width:100%}
+  .ft{max-width:none}
+  .ft h2{font-size:32px;margin:12px 0}
+  .lead{font-size:16px}
+  .ticks{margin-top:16px;gap:8px}.ticks li{font-size:15px}
+}
+</style>
+<section class="feat bg-be" id="mapa">
+  <div class="in">
+    <div class="ft">
+      <p class="tag"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Mapa de coleta</p>
+      <h2 class="rl">Encontre onde reciclar, perto de você.</h2>
+      <p class="lead">O mapa do EcoPlace mostra os pontos de coleta ao seu redor. Você abre o app e já sabe para onde levar seus recicláveis.</p>
+      <ul class="ticks">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Pontos de coleta direto no mapa</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Distância, horário e resíduos aceitos de cada ponto</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Botão Como chegar para ir direto</li>
+      </ul>
+    </div>
+    <div class="fp">
+      <div class="slot" data-slot="mapa" data-name="Mapa de coleta"><div class="slot-in"><img alt="" hidden><div class="ph"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><b>Foto do celular aqui</b><span>Mapa de coleta</span></div></div><label class="swap"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg>Trocar foto<input type="file" accept="image/*" hidden></label><button class="rm" type="button">Remover</button></div>
+      <span aria-hidden="true" class="call c1"><span class="cb"><svg class="ico"><use href="#i-pin"/></svg>Pontos de coleta</span></span>
+      <span aria-hidden="true" class="call c2"><span class="cb"><svg class="ico"><use href="#i-route"/></svg>Como chegar</span></span>
+    </div>
+  </div>
+</section>
+
+<section class="feat r" id="ecopontos">
+  <div class="in">
+    <div class="ft">
+      <p class="tag"><svg class="ico" aria-hidden="true"><use href="#i-booth"/></svg>Ecopontos</p>
+      <h2 class="rl">Conheça o ecoponto antes de sair de casa.</h2>
+      <p class="lead">Veja os detalhes de cada ecoponto e vá direto para o certo, já sabendo o horário de funcionamento e o que ele aceita.</p>
+      <ul class="ticks">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Horário de funcionamento de cada ponto</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Resíduos aceitos, como óleo, vidro e plástico</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Fotos e avaliações de quem já foi</li>
+      </ul>
+    </div>
+    <div class="fp">
+      <div class="slot" data-slot="cabines" data-name="Ecopontos"><div class="slot-in"><img alt="" hidden><div class="ph"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><b>Foto do celular aqui</b><span>Cabines</span></div></div><label class="swap"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg>Trocar foto<input type="file" accept="image/*" hidden></label><button class="rm" type="button">Remover</button></div>
+      <span aria-hidden="true" class="call c1"><span class="cb"><svg class="ico"><use href="#i-booth"/></svg>Horário de funcionamento</span></span>
+      <span aria-hidden="true" class="call c2"><span class="cb"><svg class="ico"><use href="#i-check"/></svg>Resíduos aceitos</span></span>
+    </div>
+  </div>
+</section>
+
+<section class="feat dk" id="caminhao" data-dark>
+  <div class="in">
+    <div class="ft">
+      <p class="tag"><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg>Caminhão de reciclagem <span class="soon-tag">Em breve</span></p>
+      <h2 class="rl">Não dá para levar? O caminhão vai até você.</h2>
+      <p class="lead">Esse recurso está chegando. Você vai tocar em Buscar caminhão, contar o que vai reciclar e acompanhar a rota verde do caminhão até a sua localização, com os caminhões em 3D direto nas ruas do mapa.</p>
+      <ul class="ticks">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Status e barra de progresso da distância</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Nome, foto e placa do motorista</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Capacidade máxima em kg e chat com o motorista</li>
+      </ul>
+    </div>
+    <div class="fp">
+      <div class="slot" data-slot="caminhao" data-name="Caminhão"><div class="slot-in"><img alt="" hidden><div class="ph"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><b>Foto do celular aqui</b><span>Caminhão</span></div></div><label class="swap"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg>Trocar foto<input type="file" accept="image/*" hidden></label><button class="rm" type="button">Remover</button></div>
+      <div class="ribbon" aria-hidden="true"><div class="rb-t"><span>Em breve</span><span>·</span><span>Em breve</span><span>·</span><span>Em breve</span><span>·</span><span>Em breve</span><span>·</span><span>Em breve</span><span>·</span><span>Em breve</span><span>·</span><span>Em breve</span><span>·</span><span>Em breve</span><span>·</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="feat r bg-be" id="pontos">
+  <div class="in">
+    <div class="ft">
+      <p class="tag"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg>Pontos</p>
+      <h2 class="rl">Cada atitude vira pontos.</h2>
+      <p class="lead">Cada material vale uma quantidade de pontos por quilo. O metal é o que mais rende, e os outros somam rápido quando você junta uma boa quantidade.</p>
+      <ul class="ticks">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Pontos por quilo, de acordo com o material</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Metal, óleo de cozinha, plástico, baterias e papel</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Acompanhe tudo o que você já ganhou</li>
+      </ul>
+    </div>
+    <div class="fp">
+      <div class="slot" data-slot="pontos" data-name="Pontos"><div class="slot-in"><img alt="" hidden><div class="ph"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><b>Foto do celular aqui</b><span>Pontos</span></div></div><label class="swap"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg>Trocar foto<input type="file" accept="image/*" hidden></label><button class="rm" type="button">Remover</button></div>
+      <span aria-hidden="true" class="call c1"><span class="cb"><svg class="ico"><use href="#i-star"/></svg>Pontos por quilo</span></span>
+      <span aria-hidden="true" class="call c2"><span class="cb"><svg class="ico"><use href="#i-leaf"/></svg>Metal é o que mais rende</span></span>
+    </div>
+  </div>
+</section>
+
+<section class="feat" id="carteira">
+  <div class="in">
+    <div class="ft">
+      <p class="tag"><svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg>Carteira</p>
+      <h2 class="rl">Seu saldo, sempre à mão.</h2>
+      <p class="lead">Na carteira você vê o seu saldo de pontos, o histórico do que ganhou e usou, e troca os pontos por benefícios.</p>
+      <ul class="ticks">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Seu saldo em destaque</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Histórico de reciclagem e de uso</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Benefícios para trocar seus pontos</li>
+      </ul>
+    </div>
+    <div class="fp">
+      <div class="slot" data-slot="carteira" data-name="Carteira"><div class="slot-in"><img alt="" hidden><div class="ph"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><b>Foto do celular aqui</b><span>Carteira</span></div></div><label class="swap"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg>Trocar foto<input type="file" accept="image/*" hidden></label><button class="rm" type="button">Remover</button></div>
+      <span aria-hidden="true" class="call c1"><span class="cb"><svg class="ico"><use href="#i-wallet"/></svg>Seu saldo</span></span>
+      <span aria-hidden="true" class="call c2"><span class="cb"><svg class="ico"><use href="#i-star"/></svg>Troque por benefícios</span></span>
+    </div>
+  </div>
+</section>
+
+<section class="feat r bg-cr" id="perfil">
+  <div class="in">
+    <div class="ft">
+      <p class="tag"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg>Perfil</p>
+      <h2 class="rl">Sua jornada verde, no seu perfil.</h2>
+      <p class="lead">No perfil você vê quantos quilos já reciclou, separados por material, e acompanha a sua evolução mês a mês.</p>
+      <ul class="ticks">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Quilos reciclados por material</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Evolução mês a mês e semanas seguidas</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Foto, nome e aparência do seu jeito</li>
+      </ul>
+    </div>
+    <div class="fp">
+      <div class="slot" data-slot="perfil" data-name="Perfil"><div class="slot-in"><img alt="" hidden><div class="ph"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><b>Foto do celular aqui</b><span>Perfil</span></div></div><label class="swap"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg>Trocar foto<input type="file" accept="image/*" hidden></label><button class="rm" type="button">Remover</button></div>
+      <span aria-hidden="true" class="call c1"><span class="cb"><svg class="ico"><use href="#i-user"/></svg>Quilos reciclados</span></span>
+      <span aria-hidden="true" class="call c2"><span class="cb"><svg class="ico"><use href="#i-leaf"/></svg>Evolução mês a mês</span></span>
+    </div>
+  </div>
+</section>
+
+<style>
+.ben{position:relative;background:var(--w);padding:16vh 0}
+.ben-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.ben-note{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:24px;color:var(--ink2);font-size:15px}
+.ben-note .soon-tag{margin-left:0}
+.ben .slot{height:min(520px,60vh)}
+.ben-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:56px}
+.bcw{height:100%;border-radius:var(--r);background:var(--cr);overflow:hidden;border:1px solid rgba(16,38,27,.07);transition:transform .8s var(--e),box-shadow .8s var(--e)}
+.bcard:hover .bcw{transform:translateY(-8px);box-shadow:0 30px 60px -34px rgba(10,44,30,.5)}
+.bimg{position:relative;aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(150deg,#e1f3e6,#cfe9d6);overflow:hidden}
+.bimg img{object-fit:cover;transition:transform 1.2s var(--e)}
+.bcard:hover .bimg img{transform:scale(1.07)}
+.bimg .ph .ico{width:52px;height:52px;padding:12px;border-radius:16px}.bimg .ph b{font-size:17px}
+.bc-t{padding:20px 22px 24px}
+.bc-cat{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--g1);color:var(--g7);font-weight:600;font-size:13px}
+.bc-t h3{font-size:22px;font-weight:700;color:var(--g8);margin:10px 0 6px}
+.bc-t p{color:var(--ink2);font-size:15px}
+@media (max-width:980px){.ben-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.ben-top{grid-template-columns:minmax(0,1fr)}.ben .slot{height:auto}}
+@media (max-width:520px){.ben-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="ben" id="beneficios">
+  <div class="in">
+    <div class="ben-top">
+      <div>
+        <p class="kick"><svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg>Benefícios</p>
+        <h2 class="rl sec-t">Seus pontos vão virar benefícios.</h2>
+        <p class="sub rv">Junte pontos reciclando e troque por descontos e cupons em lojas parceiras, direto pela carteira do app.</p>
+        <p class="ben-note rv"><span class="soon-tag">Em breve</span>Os parceiros vão ser anunciados no Instagram @ecoplace.mga.</p>
+      </div>
+      <div class="slot" data-slot="beneficios" data-name="Tela de benefícios do EcoPlace"><div class="slot-in"><img alt="" hidden><div class="ph"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><b>Foto do celular aqui</b><span>Benefícios</span></div></div><label class="swap"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg>Trocar foto<input type="file" accept="image/*" hidden></label><button class="rm" type="button">Remover</button></div>
+    </div>
+    <div class="ben-grid">
+      <article class="bcard"><div class="bcw"><div class="bimg" data-slot="ben-1" data-name="Foto de mercado"><img alt="" hidden><div class="ph"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg><b>Foto aqui</b></div><label class="swap"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg>Trocar foto<input type="file" accept="image/*" hidden></label><button class="rm" type="button">Remover</button></div><div class="bc-t"><span class="bc-cat">Mercado</span><h3>Desconto nas compras</h3><p>Use seus pontos para economizar nas compras do mês.</p></div></div></article>
+      <article class="bcard"><div class="bcw"><div class="bimg" data-slot="ben-2" data-name="Foto de farmácia"><img alt="" hidden><div class="ph"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg><b>Foto aqui</b></div><label class="swap"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg>Trocar foto<input type="file" accept="image/*" hidden></label><button class="rm" type="button">Remover</button></div><div class="bc-t"><span class="bc-cat">Farmácia</span><h3>Cupons de farmácia</h3><p>Troque pontos por descontos na farmácia.</p></div></div></article>
+      <article class="bcard"><div class="bcw"><div class="bimg" data-slot="ben-3" data-name="Foto de pet shop"><img alt="" hidden><div class="ph"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg><b>Foto aqui</b></div><label class="swap"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg>Trocar foto<input type="file" accept="image/*" hidden></label><button class="rm" type="button">Remover</button></div><div class="bc-t"><span class="bc-cat">Pet shop</span><h3>Mimos para o seu pet</h3><p>Ração, petiscos e cuidados com desconto.</p></div></div></article>
+      <article class="bcard"><div class="bcw"><div class="bimg" data-slot="ben-4" data-name="Foto de e muito mais"><img alt="" hidden><div class="ph"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg><b>Foto aqui</b></div><label class="swap"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg>Trocar foto<input type="file" accept="image/*" hidden></label><button class="rm" type="button">Remover</button></div><div class="bc-t"><span class="bc-cat">E muito mais</span><h3>Novos parceiros</h3><p>Mais lojas chegando para você aproveitar seus pontos.</p></div></div></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.mq{position:relative;background:var(--g6);color:#fff;padding:9vh 0;overflow:hidden}
+.mq-row{display:flex;width:max-content;white-space:nowrap;font:800 clamp(48px,9vw,140px)/1.05 Outfit,sans-serif;letter-spacing:-.04em;will-change:transform}
+.mq-row span{flex:none;padding-right:.35em}
+.mq-b{color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.7);margin-top:.08em}
+</style>
+<section class="mq" aria-label="Recicle, ganhe pontos, encontre ecopontos" data-dark>
+  <div class="mq-row mq-a" aria-hidden="true"><span>Recicle</span><span>·</span><span>Ganhe pontos</span><span>·</span><span>Encontre ecopontos</span><span>·</span><span>Caminhão em breve</span><span>·</span><span>Recicle</span><span>·</span><span>Ganhe pontos</span><span>·</span></div>
+  <div class="mq-row mq-b" aria-hidden="true"><span>Cada atitude transforma o futuro</span><span>·</span><span>Cada atitude transforma o futuro</span><span>·</span><span>Cada atitude transforma o futuro</span><span>·</span></div>
+</section>
+
+<style>
+.zoom{position:relative;z-index:3;background:var(--g9);color:var(--on)}
+.zp{position:relative;height:100vh;height:100svh;overflow:hidden}
+.z-head{position:absolute;top:12vh;left:0;right:0;z-index:4;text-align:center}
+.z-head .sub{margin-inline:auto;color:var(--on2)}
+.z-t{font-size:clamp(40px,5.4vw,76px);font-weight:800;color:var(--on)}
+.z-main{position:absolute;inset:0;z-index:2;clip-path:inset(30% 31% 14% 31% round 28px);will-change:clip-path}
+.zm{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 30%,#2e9c5f,#0f3d2a 70%);will-change:transform}
+.zm img{object-fit:cover}
+.z-main .ph b,.z-side .ph b{color:var(--on)}.z-main .ph span,.z-side .ph span{color:var(--on2)}
+.z-main .ph .ico{background:rgba(255,255,255,.14)}
+.z-shade{position:absolute;inset:0;z-index:3;background:linear-gradient(180deg,rgba(5,20,13,0) 35%,rgba(5,20,13,.82));opacity:0;pointer-events:none}
+.z-main .swap{left:50%;top:50%;bottom:auto;translate:-50% -50%}
+.z-side{position:absolute;z-index:1;width:clamp(120px,15vw,230px);aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#1f6b47,#0f3d2a);border:1px solid rgba(143,211,166,.18);will-change:transform}
+.z-side .ph{position:absolute;inset:0;align-content:center;padding:10px}
+.z-side .ph .ico{width:44px;height:44px;padding:10px;border-radius:14px;background:rgba(255,255,255,.12);box-shadow:none}
+.z-side .ph b{font-size:15px}
+.z-side img{object-fit:cover}
+.zs1{left:7%;top:24%}.zs2{right:7%;top:18%;aspect-ratio:1}.zs3{left:12%;bottom:7%;aspect-ratio:4/3}.zs4{right:11%;bottom:10%}
+.z-cap{position:absolute;left:0;right:0;bottom:9vh;z-index:4;opacity:0}
+.z-cap h2{font-size:clamp(34px,4.6vw,66px);font-weight:800;max-width:900px;color:#fff}
+.z-cap p{margin-top:16px;max-width:560px;font-size:clamp(17px,1.4vw,20px);color:var(--on2)}
+@media (max-width:760px){
+  .z-main{clip-path:inset(34% 12% 18% 12% round 22px)}
+  .z-side{width:26vw}
+  .zs1{left:-7%;top:26%}.zs2{right:-7%;top:32%}.zs3{left:3%;bottom:3%}.zs4{right:3%;bottom:5%}
+  .z-head{top:11vh}
+}
+</style>
+<section class="zoom" id="zoom" data-dark>
+  <div class="zp">
+    <div class="in z-head">
+      <p class="kick"><svg class="ico" aria-hidden="true"><use href="#i-zoom"/></svg>De perto</p>
+      <h2 class="z-t">Chegue mais perto.</h2>
+      <p class="sub">Role para mergulhar nos detalhes do EcoPlace.</p>
+    </div>
+    <div class="z-side zs1" data-slot="zoom-1" data-name="detalhe 1"><img alt="" hidden><div class="ph"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg><b>Foto aqui</b></div><label class="swap"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg>Trocar<input type="file" accept="image/*" hidden></label></div>
+    <div class="z-side zs2" data-slot="zoom-2" data-name="detalhe 2"><img alt="" hidden><div class="ph"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg><b>Foto aqui</b></div><label class="swap"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg>Trocar<input type="file" accept="image/*" hidden></label></div>
+    <div class="z-side zs3" data-slot="zoom-3" data-name="detalhe 3"><img alt="" hidden><div class="ph"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg><b>Foto aqui</b></div><label class="swap"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg>Trocar<input type="file" accept="image/*" hidden></label></div>
+    <div class="z-side zs4" data-slot="zoom-4" data-name="detalhe 4"><img alt="" hidden><div class="ph"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg><b>Foto aqui</b></div><label class="swap"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg>Trocar<input type="file" accept="image/*" hidden></label></div>
+    <div class="z-main" data-slot="zoom-main" data-name="destaque de perto">
+      <div class="zm"><img alt="" hidden><div class="ph"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><b>Foto grande aqui</b><span>Ela cresce até ocupar a tela inteira</span></div></div>
+      <label class="swap"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg>Trocar foto<input type="file" accept="image/*" hidden></label>
+    </div>
+    <div class="z-shade" aria-hidden="true"></div>
+    <div class="in z-cap">
+      <h2>Cada detalhe pensado para facilitar a reciclagem.</h2>
+      <p>Ecopontos com horário, resíduos aceitos, fotos e avaliações de quem já foi, na palma da sua mão.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.how{position:relative;z-index:3;background:var(--w)}
+.how-pin{height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:5vh;overflow:hidden;padding-top:64px}
+.how-head{width:100%}
+.how-track{position:relative;z-index:2;display:flex;gap:22px;padding:0 max(5vw,20px);width:max-content;will-change:transform}
+.step{position:relative;flex:none;width:min(430px,80vw);height:min(50vh,400px);padding:30px;border-radius:var(--r);background:var(--cr);border:1px solid rgba(16,38,27,.07);display:flex;flex-direction:column;overflow:hidden}
+.st-ic{width:64px;height:64px;border-radius:20px;background:var(--g6);color:#fff;display:grid;place-items:center;position:relative;z-index:1}
+.st-ic .ico{width:30px;height:30px}
+.gh{position:absolute;right:-40px;top:-40px;width:220px;height:220px;color:var(--g1)}
+.st-n{margin-top:auto;font-weight:600;color:var(--g6);font-size:15px}
+.step h3{font-size:clamp(26px,2.4vw,34px);font-weight:700;margin:6px 0 10px;color:var(--g8)}
+.step p:last-child{color:var(--ink2)}
+.step.fin{background:var(--g8);border:0}
+.step.fin h3{color:var(--on)}.step.fin p:last-child{color:var(--on2)}.step.fin .st-n{color:var(--g3)}
+.step.fin .lgf{width:88px;height:88px}
+.how-bar{margin:0 max(5vw,20px);height:4px;border-radius:4px;background:var(--g1);overflow:hidden}
+.how-bar i{display:block;height:100%;background:var(--g5);transform-origin:0 50%;transform:scaleX(0)}
+.nog .how-pin{overflow-x:auto}
+@media (max-width:760px){.step{padding:24px;height:min(48vh,400px)}.how-pin{gap:4vh}}
+</style>
+<section class="how" id="como">
+  <div class="how-pin">
+    <div class="in how-head">
+      <h2 class="rl sec-t">Como funciona</h2>
+      <p class="sub">Cinco passos entre o seu reciclável e os seus pontos.</p>
+    </div>
+    <div class="how-track">
+      <article class="step"><svg class="gh" aria-hidden="true"><use href="#i-pin"/></svg><span class="st-ic"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span><p class="st-n">Passo 1</p><h3>Abra o mapa</h3><p>Veja os ecopontos perto de você, com horário e resíduos aceitos.</p></article>
+      <article class="step"><svg class="gh" aria-hidden="true"><use href="#i-route"/></svg><span class="st-ic"><svg class="ico" aria-hidden="true"><use href="#i-route"/></svg></span><p class="st-n">Passo 2</p><h3>Escolha como reciclar</h3><p>Leve até um ecoponto. Em breve, você também vai poder chamar o caminhão.</p></article>
+      <article class="step"><svg class="gh" aria-hidden="true"><use href="#i-leaf"/></svg><span class="st-ic"><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg></span><p class="st-n">Passo 3 <span class="soon-tag">Em breve</span></p><h3>Conte o que vai reciclar</h3><p>Ao chamar o caminhão, você vai informar o que vai reciclar antes de a rota ser traçada.</p></article>
+      <article class="step"><svg class="gh" aria-hidden="true"><use href="#i-truck"/></svg><span class="st-ic"><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg></span><p class="st-n">Passo 4 <span class="soon-tag">Em breve</span></p><h3>Acompanhe a chegada</h3><p>Siga a rota verde, o status e a distância até o caminhão chegar.</p></article>
+      <article class="step"><svg class="gh" aria-hidden="true"><use href="#i-star"/></svg><span class="st-ic"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg></span><p class="st-n">Passo 5</p><h3>Ganhe pontos</h3><p>Seus pontos vão para a carteira e o seu saldo cresce a cada atitude.</p></article>
+      <article class="step fin"><img class="lgf" src="img/marca/logo.png" alt="" loading="lazy"><p class="st-n">E pronto</p><h3>Sua atitude virou pontos.</h3><p>Simples assim. Cada vez que você recicla, o futuro agradece.</p></article>
+    </div>
+    <div class="how-bar" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<style>
+.sep{position:relative;background:var(--cr);padding:16vh 0}
+.sep-row{display:flex;gap:14px;height:min(62vh,520px);margin-top:48px}
+.mat{position:relative;flex:1 1 0;display:flex;flex-direction:column;justify-content:flex-end;padding:26px;border-radius:var(--r);background:#fff;border:1px solid rgba(16,38,27,.07);overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:flex-grow .8s var(--e),box-shadow .5s}
+.mat.on{flex-grow:2.6;box-shadow:0 30px 60px -36px rgba(10,44,30,.45)}
+.mat .halo{position:absolute;right:-24%;top:-22%;width:78%;aspect-ratio:1;border-radius:50%;background:var(--c);opacity:.13;transition:transform .9s var(--e),opacity .6s}
+.mat.on .halo{transform:scale(1.45);opacity:.2}
+.mat .bin{position:absolute;top:24px;left:24px;width:62px;height:62px;border-radius:20px;background:var(--c);color:#fff;display:grid;place-items:center;transition:transform .8s var(--e)}
+.mat.on .bin{transform:rotate(-8deg) scale(1.08)}
+.mat .bin .ico{width:30px;height:30px}
+.mat small{display:block;font-weight:600;font-size:14px;color:var(--ink2)}
+.mat .mt{display:block;font:700 clamp(24px,2.3vw,32px)/1.1 Outfit,sans-serif;letter-spacing:-.02em;color:var(--g8);margin-top:4px;white-space:nowrap}
+.mat .tip{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s var(--e)}
+.mat .tip>div{overflow:hidden}
+.mat .tip .tp{display:block;padding-top:10px;color:var(--ink2);max-width:420px}
+.mat.on .tip{grid-template-rows:1fr}
+@media (max-width:760px){.sep-row{flex-direction:column;height:auto}.mat{flex:none;min-height:190px;padding-top:104px}.mat .tip{grid-template-rows:1fr}.mat .mt{white-space:normal}}
+</style>
+<section class="sep" id="separe">
+  <div class="in">
+    <h2 class="rl sec-t">Separe certo, recicle melhor.</h2>
+    <p class="sub rv">As cores da coleta seletiva no Brasil ajudam a separar cada material. Passe o mouse ou toque em cada uma.</p>
+    <div class="sep-row">
+      <button class="mat on" type="button" style="--c:#2f6fb5" aria-expanded="true"><i class="halo" aria-hidden="true"></i><span class="bin" aria-hidden="true"><svg class="ico"><use href="#i-bin"/></svg></span><small>Lixeira azul</small><span class="mt">Papel</span><span class="tip"><span><span class="tp">Caixas, folhas, jornais e revistas. Guarde seco e dobrado para ocupar menos espaço.</span></span></span></button>
+      <button class="mat" type="button" style="--c:#d0453f" aria-expanded="false"><i class="halo" aria-hidden="true"></i><span class="bin" aria-hidden="true"><svg class="ico"><use href="#i-bin"/></svg></span><small>Lixeira vermelha</small><span class="mt">Plástico</span><span class="tip"><span><span class="tp">Garrafas, potes e embalagens. Enxágue rapidamente e deixe secar antes de descartar.</span></span></span></button>
+      <button class="mat" type="button" style="--c:#e0a91f" aria-expanded="false"><i class="halo" aria-hidden="true"></i><span class="bin" aria-hidden="true"><svg class="ico"><use href="#i-bin"/></svg></span><small>Lixeira amarela</small><span class="mt">Metal</span><span class="tip"><span><span class="tp">Latas de alumínio e de aço. Amasse quando puder para economizar espaço.</span></span></span></button>
+      <button class="mat" type="button" style="--c:#2e9c5f" aria-expanded="false"><i class="halo" aria-hidden="true"></i><span class="bin" aria-hidden="true"><svg class="ico"><use href="#i-bin"/></svg></span><small>Lixeira verde</small><span class="mt">Vidro</span><span class="tip"><span><span class="tp">Garrafas e potes. Embrulhe cacos em papel grosso para proteger quem faz a coleta.</span></span></span></button>
+    </div>
+  </div>
+</section>
+
+<style>
+.why{position:relative;background:var(--be);padding:16vh 0}
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:48px;perspective:1200px}
+.bx{position:relative;padding:28px;border-radius:var(--r);background:#fff;min-height:240px;display:flex;flex-direction:column;gap:8px;overflow:hidden;transform-style:preserve-3d}
+.bx::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(143,211,166,.28),transparent 45%);opacity:0;transition:opacity .4s}
+.bx:hover::after{opacity:1}
+.bx .ico{width:48px;height:48px;padding:11px;border-radius:14px;background:var(--g1);color:var(--g6);margin-bottom:auto}
+.bx h3{font-size:24px;font-weight:700;margin-top:28px;color:var(--g8)}
+.bx p{color:var(--ink2);font-size:16px}
+.bx.big{grid-column:span 2;grid-row:span 2;background:var(--g8);min-height:500px;justify-content:flex-end}
+.bx.big h3{font-size:clamp(34px,4vw,58px);color:var(--on);max-width:520px}
+.bx.big p{color:var(--on2);max-width:440px;font-size:18px}
+.bx.big .art{position:absolute;right:-70px;top:-70px;width:min(400px,62%);height:auto;aspect-ratio:1;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.bento{grid-template-columns:minmax(0,1fr)}.bx.big{grid-column:auto;grid-row:auto;min-height:440px}.bx{min-height:210px}}
+</style>
+<section class="why" id="porque">
+  <div class="in">
+    <h2 class="rl sec-t">Por que usar o EcoPlace</h2>
+    <p class="sub rv">Feito para quem quer reciclar mais, com menos esforço.</p>
+    <div class="bento">
+      <article class="bx big"><img class="art" src="img/marca/logo.png" alt="" loading="lazy"><h3>Reciclar sem adivinhar.</h3><p>Os ecopontos da cidade no mesmo mapa. Você sempre sabe qual é o próximo passo.</p></article>
+      <article class="bx"><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg><h3>O caminhão vem até você <span class="soon-tag">Em breve</span></h3><p>Quando não der para levar, a coleta vai até a sua localização.</p></article>
+      <article class="bx"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg><h3>Recompensa a cada atitude</h3><p>Pontos e saldo na carteira deixam a reciclagem mais motivadora.</p></article>
+      <article class="bx"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><h3>Transparência na coleta <span class="soon-tag">Em breve</span></h3><p>Motorista, placa, capacidade e distância: você vai saber quem está vindo.</p></article>
+      <article class="bx"><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg><h3>Tudo em um só app</h3><p>Mapa, ecopontos, pontos, carteira e perfil, sem pular de app em app.</p></article>
+      <article class="bx"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><h3>Uma comunidade verde</h3><p>Estamos reunindo quem quer reciclar melhor antes mesmo do lançamento. Venha junto.</p></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.gal2{position:relative;background:var(--w);padding:16vh 0}
+.gg{container-type:inline-size;margin-top:48px}
+.ggrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;grid-auto-rows:122px;grid-auto-rows:calc(((100cqw - 48px) / 4 - 16px) / 2)}
+.gi{position:relative;grid-column:span var(--c,1);grid-row:span var(--r,2)}
+.gi:hover{z-index:3}
+.gw{position:absolute;inset:0;border-radius:22px;transition:transform .7s var(--e),box-shadow .7s var(--e),opacity .5s}
+.gm{position:absolute;inset:0;border-radius:22px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(150deg,#f6f1e6,#e1f3e6)}
+.gm img{object-fit:cover;transition:transform 1.1s var(--e)}
+.gm .ph{gap:4px}.gm .ph .ico{width:54px;height:54px;padding:13px;border-radius:18px}.gm .ph b{font-size:18px}
+.gi:hover .gw{transform:scale(1.04);box-shadow:0 34px 60px -30px rgba(10,44,30,.55)}
+.gi:hover .gm img{transform:scale(1.08)}
+.ggrid:hover .gi:not(:hover) .gw{opacity:.7}
+.gi.out .gw{background:rgba(31,122,77,.06);outline:2px dashed rgba(31,122,77,.2);outline-offset:-2px}
+.gi:nth-child(3n) .gm{background:linear-gradient(150deg,#e1f3e6,#cfe9d6)}
+.gi:nth-child(4n+2) .gm{background:linear-gradient(150deg,#f2ebdd,#e6d9c2)}
+@media (max-width:760px){.ggrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;grid-auto-rows:calc(((100cqw - 12px) / 2 - 12px) / 2)}.gi.m1{--c:1!important}.gw,.gm{border-radius:18px}}
+</style>
+<section class="gal2" id="galeria">
+  <div class="in">
+    <h2 class="rl sec-t">Galeria EcoPlace</h2>
+    <p class="sub rv">Mais telas do app em detalhe, do login às configurações.</p>
+        <div class="gg"><div class="ggrid" id="ggrid"></div></div>
+  </div>
+</section>
+
+<style>
+.telas{position:relative;background:var(--be);padding:16vh 0 12vh}
+.gal-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.gal-nav{display:flex;gap:10px}
+.rbtn{width:48px;height:48px;border-radius:50%;border:1px solid rgba(16,38,27,.15);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink);transition:background .3s,color .3s}
+.rbtn:hover{background:var(--g6);color:#fff}
+.rbtn .ico{width:20px;height:20px}
+.gal-row{position:relative;z-index:2;display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:48px max(5vw,20px) 24px;scrollbar-width:none;overscroll-behavior-x:contain}
+.gal-row::-webkit-scrollbar{display:none}
+.shot{flex:none;width:clamp(200px,21vw,262px);scroll-snap-align:center;text-align:center}
+.shot:nth-child(even){margin-top:44px}
+.frame{position:relative;padding:9px;border-radius:42px;background:#2b2e31;box-shadow:inset 0 0 0 2px #6f7378,0 34px 60px -32px rgba(10,44,30,.6)}
+.frame img{display:block;width:100%;height:auto;aspect-ratio:1179/2556;object-fit:cover;border-radius:33px;background:var(--be)}
+.frame .ph{display:none}
+.frame::before{content:"";position:absolute;top:20px;left:50%;width:30%;height:22px;margin-left:-15%;border-radius:12px;background:#000;z-index:1}
+.frame .rm{top:48px}
+.shot b{display:block;margin-top:16px;font:600 18px Outfit,sans-serif;color:var(--g8)}
+.shot span{font-size:14px;color:var(--ink2)}
+.edit-note{display:none;margin-top:18px;padding:14px 18px;border-radius:16px;background:var(--g1);color:var(--g7);font-size:15px;max-width:640px}
+.editing .edit-note{display:block}
+</style>
+<section class="telas" id="telas">
+  <div class="in">
+    <div class="gal-head">
+      <div><h2 class="rl sec-t">As telas do EcoPlace</h2><p class="sub rv">As principais telas do app, do jeito que elas são.</p></div>
+      <div class="gal-nav"><button class="rbtn" id="galPrev" type="button" aria-label="Tela anterior"><svg class="ico"><use href="#i-left"/></svg></button><button class="rbtn" id="galNext" type="button" aria-label="Próxima tela"><svg class="ico"><use href="#i-right"/></svg></button></div>
+    </div>
+    <p class="edit-note">Modo de edição: toque em Trocar foto em qualquer espaço da página para colocar a sua imagem. As fotos ficam salvas só neste navegador.</p>
+  </div>
+  <div class="gal-row" id="galRow" tabindex="0" aria-label="Telas do app"></div>
+</section>
+
+<style>
+.faq{position:relative;background:var(--w);padding:16vh 0}
+.faq .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.faq-l{border-top:1px solid rgba(16,38,27,.12)}
+.qa{border-bottom:1px solid rgba(16,38,27,.12)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:44px;padding:22px 0;background:none;border:0;text-align:left;font:600 clamp(18px,1.7vw,23px)/1.3 Outfit,sans-serif;color:var(--g8);cursor:pointer}
+.pm{position:relative;flex:none;width:38px;height:38px;border-radius:50%;background:var(--g1);transition:transform .6s var(--e),background .4s}
+.pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;border-radius:2px;background:var(--g7);transition:transform .6s var(--e),background .4s}
+.pm::after{transform:rotate(90deg)}
+.qa.open .pm{transform:rotate(180deg);background:var(--g6)}
+.qa.open .pm::before,.qa.open .pm::after{background:#fff}
+.qa.open .pm::after{transform:rotate(0deg)}
+.ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--e)}
+.ans>div{overflow:hidden}
+.ans p{padding:0 50px 24px 0;color:var(--ink2)}
+.qa.open .ans{grid-template-rows:1fr}
+@media (max-width:860px){.faq .in{grid-template-columns:minmax(0,1fr);gap:28px}}
+</style>
+<section class="faq" id="duvidas" data-pose="out">
+  <div class="in">
+    <div><h2 class="rl sec-t">Dúvidas frequentes</h2><p class="sub rv">O essencial sobre o EcoPlace antes do lançamento.</p></div>
+    <div class="faq-l">
+      <div class="qa open"><button type="button" aria-expanded="true">Quando o EcoPlace será lançado?<i class="pm" aria-hidden="true"></i></button><div class="ans"><div><p>Em breve, começando por Maringá. A data vai ser anunciada no Instagram @ecoplace.mga, então siga o perfil para saber primeiro.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">O caminhão vai até a minha casa?<i class="pm" aria-hidden="true"></i></button><div class="ans"><div><p>Esse recurso chega em breve. Quando ele chegar, você vai tocar em Buscar caminhão e o app vai traçar a rota verde do caminhão até a sua localização, mostrando o status e a distância até ele chegar.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">O que preciso informar para chamar o caminhão?<i class="pm" aria-hidden="true"></i></button><div class="ans"><div><p>Quando o caminhão chegar ao app, ele vai perguntar o que você vai reciclar antes de traçar a rota.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">Consigo saber quem é o motorista?<i class="pm" aria-hidden="true"></i></button><div class="ans"><div><p>Sim. Quando o caminhão chegar ao app, o painel vai mostrar nome, foto e placa do motorista, a capacidade máxima do caminhão em kg e um chat para falar com ele.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">Como eu ganho pontos?<i class="pm" aria-hidden="true"></i></button><div class="ans"><div><p>Cada reciclagem feita pelo EcoPlace soma pontos, de acordo com o material e o peso.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">Onde vejo o meu saldo?<i class="pm" aria-hidden="true"></i></button><div class="ans"><div><p>Na carteira do app, junto com o histórico de reciclagem e de uso e os benefícios para trocar seus pontos.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.launch{position:relative;min-height:120vh;display:flex;align-items:center;overflow:hidden;padding:16vh 0}
+.launch .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;width:100%;align-items:center}
+.launch-txt{max-width:560px}
+.badge.on{background:rgba(143,211,166,.12);border-color:rgba(143,211,166,.25);color:var(--g3)}
+.big-t{white-space:nowrap;font-size:clamp(56px,7.6vw,132px);font-weight:800;letter-spacing:-.055em;line-height:.92;margin:22px 0 24px;color:var(--on)}
+.launch .lead{color:var(--on2)}
+.launch .ctas{margin-top:30px}
+.ghost.onk{background:transparent;color:var(--on);border-color:rgba(244,236,223,.35)}
+.ghost.onk:hover{border-color:var(--g3);color:var(--g3)}
+.launch .fp{height:min(70vh,640px)}
+.rings{position:absolute;right:-10vw;top:calc(50% - 40vw);width:80vw;height:80vw;pointer-events:none}
+.rings i{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(143,211,166,.22);animation:ring 6s linear infinite}
+.rings i:nth-child(2){animation-delay:-2s}.rings i:nth-child(3){animation-delay:-4s}
+@keyframes ring{0%{transform:scale(.25);opacity:0}25%{opacity:1}100%{transform:scale(1);opacity:0}}
+@media (max-width:760px){
+  .launch{align-items:flex-end;min-height:115vh;padding:0 0 8vh}
+  .launch .in{display:block}
+  .launch .fp{display:none}
+  .launch-txt{margin-top:58vh}
+  .rings{right:-45vw;top:calc(32% - 70vw);width:140vw;height:140vw}
+}
+</style>
+<section class="launch dk" id="lancamento" data-pose="launch" data-dark>
+  <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="in">
+    <div class="launch-txt">
+      <p class="badge on"><span class="dot"></span>Em breve em Maringá</p>
+      <h2 class="big-t" id="soon">Em breve.</h2>
+      <p class="lead">O EcoPlace está chegando, começando por Maringá. Siga @ecoplace.mga para acompanhar os bastidores e ser um dos primeiros a usar o app quando ele for lançado.</p>
+      <div class="ctas">
+        <a class="btn pri mag" href="https://www.instagram.com/ecoplace.mga/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-insta"/></svg>Seguir @ecoplace.mga</a>
+        <a class="btn ghost onk mag" href="#galeria" data-go>Ver a galeria</a>
+      </div>
+    </div>
+    <div class="fp" aria-hidden="true"></div>
+  </div>
+</section>
+</main>
+
+<style>
+.foot{position:relative;z-index:2;background:var(--g9);color:var(--on2);padding:64px 0 30px}
+.foot .in{display:grid;gap:40px}
+.foot-top{display:flex;justify-content:space-between;align-items:flex-start;gap:28px;flex-wrap:wrap}
+.foot-brand{display:flex;gap:14px;align-items:center}
+.foot-brand .lg{width:52px;height:52px}
+.foot-brand b{display:block;font:700 26px Outfit,sans-serif;color:var(--on);letter-spacing:-.02em}
+.foot-links{display:flex;flex-wrap:wrap;gap:4px 24px}
+.foot-links a{text-decoration:none;padding:10px 0;color:var(--on2)}
+.foot-links a:hover{color:var(--on)}
+.foot-bot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(244,236,223,.12);padding-top:22px;font-size:14px}
+.edit-btn{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid rgba(244,236,223,.25);color:var(--on2);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
+.edit-btn .ico{width:18px;height:18px}
+.edit-btn:hover{color:var(--on);border-color:var(--g3)}
+</style>
+<footer class="foot" data-pose="foot" data-dark>
+  <div class="in">
+    <div class="foot-top">
+      <div class="foot-brand"><img class="lg" src="img/marca/logo.png" alt="" loading="lazy"><div><b>EcoPlace</b><span>Cada atitude transforma o futuro.</span></div></div>
+      <nav class="foot-links" aria-label="Rodapé"><a href="#recursos" data-go>Recursos</a><a href="#beneficios" data-go>Benefícios</a><a href="#como" data-go>Como funciona</a><a href="#galeria" data-go>Galeria</a><a href="#telas" data-go>Telas</a><a href="#duvidas" data-go>Dúvidas</a><a href="#lancamento" data-go>Lançamento</a><a href="https://www.instagram.com/ecoplace.mga/" target="_blank" rel="noopener">Instagram @ecoplace.mga</a></nav>
+    </div>
+    <div class="foot-bot"><span>© 2026 EcoPlace. Todos os direitos reservados.</span><button class="edit-btn" id="editBtn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg>Editar fotos</button></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+<script src="phone.js"></script>
+<script>
+(() => {
+const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HOVER = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const G = window.gsap && window.ScrollTrigger ? window.gsap : null;
+const M = window.Motion && typeof window.Motion.animate === 'function' ? window.Motion : null;
+const html = document.documentElement;
+const ECO = window.ECO = { imgs: {}, RM };
+if (!G) { html.classList.add('nog'); html.classList.remove('js-wait'); }
+
+/* ---------- Utilidades de desenho (logo na traseira do iPhone) ---------- */
+function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function drawSym(g, id, x, y, size, color) {
+  const sym = document.getElementById(id); if (!sym) return;
+  const vb = (sym.getAttribute('viewBox') || '0 0 24 24').split(/\s+/).map(Number), k = size / vb[2];
+  const dS = sym.getAttribute('stroke'), dF = sym.getAttribute('fill'), sw = +(sym.getAttribute('stroke-width') || 1.5);
+  const col = v => v === 'currentColor' ? color : v;
+  g.save(); g.translate(x, y); g.scale(k, k); g.lineCap = 'round'; g.lineJoin = 'round';
+  for (const p of sym.querySelectorAll('path')) {
+    const path = new Path2D(p.getAttribute('d')), f = p.getAttribute('fill') || dF, s = p.getAttribute('stroke') || dS;
+    if (f && f !== 'none') { g.fillStyle = col(f); g.fill(path); }
+    if (s && s !== 'none') { g.strokeStyle = col(s); g.lineWidth = +(p.getAttribute('stroke-width') || sw); g.stroke(path); }
+  }
+  g.restore();
+}
+ECO.rr = rr; ECO.drawSym = drawSym;
+/* Telas que aparecem no iPhone 3D: abertura, "Reciclar nunca foi tão simples" e "Em breve" */
+ECO.SHOTS3D = ['img/telas/abertura.webp', 'img/telas/mapa.webp', 'img/telas/inicio.webp'];
+ECO.ready = new Promise(res => {
+  const done = () => res();
+  setTimeout(done, 2500);
+  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('800 80px Outfit'), document.fonts.load('500 17px "DM Sans"')]).then(done, done); else done();
+});
+
+/* ---------- Galeria de fotos (12 espaços em mosaico) ---------- */
+const GSH = [['Entrar e criar conta', 2, 4], ['Dicas: um hábito de cada vez', 1, 4], ['Benefícios para trocar pontos', 1, 2], ['Configurações e aparência', 1, 2], ['Histórico de reciclagem e de uso', 2, 3], ['Constância e impacto', 1, 3], ['Editar perfil', 1, 3], ['Carteira de pontos', 2, 2], ['Convide um amigo', 1, 2], ['Avaliações dos ecopontos', 1, 2], ['Boas-vindas', 1, 3], ['Mapa, ecopontos, perfil e pontos', 3, 3]];
+$('#ggrid').innerHTML = GSH.map((s, i) => `<div class="gi${s[1] === 3 ? ' m1' : ''}" style="--c:${s[1]};--r:${s[2]}" data-slot="gal-${i + 1}" data-name="${s[0]}" data-i="${i}"><div class="gw"><div class="gm"><img alt="" hidden><div class="ph"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg><b>Foto ${i + 1}</b></div></div><label class="swap"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg>Trocar<input type="file" accept="image/*" hidden></label><button class="rm" type="button">Remover</button></div></div>`).join('');
+
+/* ---------- Telas (carrossel) ---------- */
+const TELAS = [['splash', 'Abertura', 'Boas-vindas ao app'], ['mapa', 'Mapa de coleta', 'Ecopontos perto de você'], ['ecoponto', 'Ecoponto', 'Horários, resíduos aceitos e fotos'], ['home', 'Início', 'Carteira e atalho para a coleta'], ['valor', 'Pontos', 'Quanto vale cada material'], ['carteira', 'Carteira', 'Saldo, histórico e benefícios'], ['perfil', 'Perfil', 'Seus quilos reciclados']];
+const row = $('#galRow');
+row.innerHTML = TELAS.map(t => `<figure class="shot"><div class="frame" data-slot="tela-${t[0]}" data-name="tela ${t[1]} do EcoPlace"><img alt="" hidden><div class="ph"></div><label class="swap"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg>Trocar foto<input type="file" accept="image/*" hidden></label><button class="rm" type="button">Remover</button></div><figcaption><b>${t[1]}</b><span>${t[2]}</span></figcaption></figure>`).join('');
+function encodeImg(file, max, cb) {
+  const url = URL.createObjectURL(file), im = new Image();
+  im.onload = () => {
+    const r = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+    c.width = Math.round(im.naturalWidth * r); c.height = Math.round(im.naturalHeight * r);
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+    let d = c.toDataURL('image/jpeg', .86);
+    if (/png|webp|gif/.test(file.type)) { const w = c.toDataURL('image/webp', .86); d = w.indexOf('data:image/webp') === 0 ? w : c.toDataURL('image/png'); }
+    cb(d);
+  };
+  im.onerror = () => URL.revokeObjectURL(url);
+  im.src = url;
+}
+const stepW = () => { const s = row.querySelector('.shot'); return s ? s.getBoundingClientRect().width + 28 : 300; };
+$('#galPrev').addEventListener('click', () => row.scrollBy({ left: -stepW(), behavior: 'smooth' }));
+$('#galNext').addEventListener('click', () => row.scrollBy({ left: stepW(), behavior: 'smooth' }));
+row.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); row.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * stepW(), behavior: 'smooth' }); } });
+
+/* ---------- Espaços de foto ----------
+   Para fixar uma foto para todo mundo, cole a imagem (data URI) no nome do espaço. */
+/* Cada espaço lê a imagem da pasta img/. Para trocar uma foto, substitua o arquivo mantendo o mesmo nome. */
+const PHOTOS = { destaque: 'img/recursos/destaque.webp', 'zoom-main': 'img/zoom/principal.webp', beneficios: 'img/recursos/beneficios.webp' };
+Object.entries({ mapa: 'mapa', cabines: 'ecopontos', caminhao: 'caminhao', pontos: 'pontos', carteira: 'carteira', perfil: 'perfil' }).forEach(([k, f]) => PHOTOS[k] = 'img/recursos/' + f + '.webp');
+for (let i = 1; i <= 4; i++) PHOTOS['zoom-' + i] = 'img/zoom/detalhe-' + i + '.webp';
+for (let i = 1; i <= 12; i++) PHOTOS['gal-' + i] = 'img/galeria/' + String(i).padStart(2, '0') + '.webp';
+const TELA_ARQ = { splash: 'abertura', mapa: 'mapa', ecoponto: 'ecoponto', home: 'inicio', valor: 'pontos', carteira: 'carteira', perfil: 'perfil' };
+TELAS.forEach(t => PHOTOS['tela-' + t[0]] = 'img/telas/' + TELA_ARQ[t[0]] + '.webp');
+/* Benefícios: coloque as fotos em img/beneficios com estes nomes (jpg, jpeg, png ou webp) que elas aparecem sozinhas */
+['mercado', 'farmacia', 'petshop', 'mais'].forEach((n, i) => PHOTOS['ben-' + (i + 1)] = ['jpg', 'jpeg', 'png', 'webp'].map(e => 'img/beneficios/' + n + '.' + e));
+function showPhoto(slot, data) {
+  const img = $('img', slot), list = Array.isArray(data) ? data.slice() : (data ? [data] : []);
+  const next = () => {
+    const u = list.shift();
+    if (!u) { img.onerror = null; img.removeAttribute('src'); img.alt = ''; img.hidden = true; slot.classList.remove('has'); return; }
+    img.loading = 'lazy'; img.decoding = 'async'; img.hidden = false; img.alt = slot.dataset.name; slot.classList.add('has'); img.src = u;
+  };
+  img.onerror = next; next();
+}
+$$('[data-slot]').forEach(slot => {
+  const key = slot.dataset.slot, k = 'eco-photo2-' + key; let d = null;
+  try { d = localStorage.getItem(k); } catch (e) { }
+  showPhoto(slot, d || PHOTOS[key]);
+  const inp = $('input', slot), rmb = $('.rm', slot);
+  if (inp) inp.addEventListener('change', e => {
+    const f = inp.files && inp.files[0]; inp.value = ''; if (!f) return;
+    encodeImg(f, 1100, data => { try { localStorage.setItem(k, data); } catch (err) { } showPhoto(slot, data); });
+  });
+  if (rmb) rmb.addEventListener('click', e => { e.stopPropagation(); try { localStorage.removeItem(k); } catch (err) { } showPhoto(slot, PHOTOS[key]); });
+});
+
+/* ---------- Rolagem suave (Lenis) e navegação ---------- */
+let lenis = null;
+if (!RM && window.Lenis) {
+  try {
+    lenis = ECO.lenis = new Lenis({ lerp: .085, smoothWheel: true, wheelMultiplier: .95 });
+    if (G) { lenis.on('scroll', ScrollTrigger.update); G.ticker.add(t => lenis.raf(t * 1000)); G.ticker.lagSmoothing(0); }
+    else { const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
+  } catch (e) { lenis = null; }
+}
+const goTo = target => {
+  if (target === 0) { lenis ? lenis.scrollTo(0, { duration: 1.8 }) : scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }); return; }
+  lenis ? lenis.scrollTo(target, { offset: -8, duration: 1.8 }) : target.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
+};
+const sheet = $('#sheet'), mb = $('.menu-btn'), nav = $('#nav');
+function closeSheet() { if (sheet.hidden) return; sheet.hidden = true; nav.classList.remove('menu'); mb.setAttribute('aria-expanded', 'false'); mb.setAttribute('aria-label', 'Abrir menu'); if (lenis) lenis.start(); }
+function openSheet() {
+  sheet.hidden = false; nav.classList.add('menu'); nav.classList.remove('hide'); mb.setAttribute('aria-expanded', 'true'); mb.setAttribute('aria-label', 'Fechar menu'); if (lenis) lenis.stop();
+  if (M && !RM) { try { M.animate(sheet, { opacity: [0, 1] }, { duration: .3 }); M.animate($$('a', sheet), { opacity: [0, 1], y: [28, 0] }, { duration: .5, delay: M.stagger ? M.stagger(.04) : 0 }); } catch (e) { } }
+}
+mb.addEventListener('click', () => sheet.hidden ? openSheet() : closeSheet());
+$$('[data-go]').forEach(a => a.addEventListener('click', e => {
+  const id = a.getAttribute('href'); if (!id || id[0] !== '#') return;
+  const t = id === '#top' ? 0 : $(id); if (t === null) return;
+  e.preventDefault(); closeSheet(); goTo(t);
+}));
+/* ---------- Barra do topo: encolhe, escurece em seções escuras, some ao descer e marca a seção atual ---------- */
+const pill = $('.pill'), navLinks = $$('.links a'), darkSecs = $$('[data-dark]'), totop = $('.totop'), ring = $('.totop .bar');
+let lastY = scrollY, curLink = null, hovering = null, ticking = false;
+const movePill = a => { if (!a) { pill.style.opacity = 0; return; } pill.style.opacity = 1; pill.style.left = a.offsetLeft + 'px'; pill.style.width = a.offsetWidth + 'px'; };
+navLinks.forEach(a => { a.addEventListener('mouseenter', () => { hovering = a; movePill(a); }); a.addEventListener('mouseleave', () => { hovering = null; movePill(curLink); }); });
+function navUpdate() {
+  ticking = false;
+  const y = scrollY, max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  nav.classList.toggle('scrolled', y > 40);
+  if (sheet.hidden) { if (y > lastY + 6 && y > innerHeight * .8) nav.classList.add('hide'); else if (y < lastY - 6 || y < 80) nav.classList.remove('hide'); }
+  lastY = y;
+  nav.classList.toggle('dark', darkSecs.some(sc => { const r = sc.getBoundingClientRect(); return r.top <= 40 && r.bottom > 40; }));
+  let act = null;
+  for (const a of navLinks) { const t = $(a.getAttribute('href')); if (t && t.getBoundingClientRect().top < innerHeight * .45) act = a; }
+  if (act !== curLink) { curLink = act; navLinks.forEach(a => a.classList.toggle('on', a === act)); if (!hovering) movePill(act); }
+  totop.classList.toggle('show', y > innerHeight * .9);
+  const by = innerHeight - 50; totop.classList.toggle('lt', darkSecs.some(sc => { const r = sc.getBoundingClientRect(); return r.top <= by && r.bottom > by; }));
+  ring.style.strokeDashoffset = 157 * (1 - Math.min(1, y / max));
+}
+const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(navUpdate); } };
+if (lenis) lenis.on('scroll', onScroll); else addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', () => movePill(hovering || curLink));
+navUpdate();
+totop.addEventListener('click', () => goTo(0));
+
+const editBtn = $('#editBtn');
+const setEdit = on => { document.body.classList.toggle('editing', on); editBtn.lastChild.textContent = on ? 'Sair da edição' : 'Editar fotos'; };
+editBtn.addEventListener('click', () => { const on = !document.body.classList.contains('editing'); setEdit(on); if (on) goTo($('#recursos')); });
+if (location.hash === '#editar') setEdit(true);
+
+/* ---------- Separe certo (acordeão fluido) ---------- */
+const mats = $$('.mat');
+const pickMat = m => mats.forEach(x => { const on = x === m; x.classList.toggle('on', on); x.setAttribute('aria-expanded', on ? 'true' : 'false'); });
+mats.forEach(m => { m.addEventListener('click', () => pickMat(m)); if (HOVER) m.addEventListener('mouseenter', () => pickMat(m)); m.addEventListener('focus', () => pickMat(m)); });
+
+/* ---------- Dúvidas ---------- */
+$$('.qa button').forEach(b => b.addEventListener('click', () => { const q = b.parentElement, on = !q.classList.contains('open'); q.classList.toggle('open', on); b.setAttribute('aria-expanded', on ? 'true' : 'false'); }));
+
+addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+/* ---------- Microinterações com Motion ---------- */
+const pick = a => a && a.target ? a.target : a;
+const ma = (el, k, o) => { try { return M.animate(el, k, o); } catch (e) { if (el.style) el.style.opacity = 1; } };
+if (M && !RM && typeof M.inView === 'function') {
+  try {
+    $$('.cb').forEach(c => c.style.opacity = 0);
+    M.inView('.feat .fp', a => { $$('.cb', pick(a)).forEach((c, j) => { const d = .25 + j * .14; ma(c, { opacity: [0, 1] }, { duration: .45, delay: d }); ma(c, { scale: [.55, 1] }, { type: 'spring', stiffness: 240, damping: 14, delay: d }); }); }, { amount: .3 });
+    const bx = $$('.bx'); bx.forEach(b => b.style.opacity = 0);
+    M.inView('.bx', a => { const b = pick(a), d = (bx.indexOf(b) % 3) * .09; ma(b, { opacity: [0, 1] }, { duration: .6, delay: d }); ma(b, { y: [70, 0], scale: [.94, 1] }, { type: 'spring', stiffness: 110, damping: 16, delay: d }); }, { amount: .15 });
+    const ms = $$('.mat'); ms.forEach(b => b.style.opacity = 0);
+    M.inView('.sep-row', () => { ms.forEach((b, j) => { ma(b, { opacity: [0, 1] }, { duration: .6, delay: j * .1 }); ma(b, { y: [80, 0] }, { type: 'spring', stiffness: 120, damping: 15, delay: j * .1 }); }); }, { amount: .2 });
+  } catch (e) { $$('.cb,.bx,.mat').forEach(el => el.style.opacity = 1); }
+}
+if (M && HOVER && !RM) $$('.bx').forEach(b => {
+  b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5; b.style.setProperty('--mx', (px + .5) * 100 + '%'); b.style.setProperty('--my', (py + .5) * 100 + '%'); ma(b, { rotateX: -py * 8, rotateY: px * 10 }, { type: 'spring', stiffness: 300, damping: 26 }); });
+  b.addEventListener('pointerleave', () => ma(b, { rotateX: 0, rotateY: 0 }, { type: 'spring', stiffness: 180, damping: 18 }));
+});
+
+/* ---------- Animações de scroll com GSAP ---------- */
+function start() {
+  if (!G) return;
+  const ST = window.ScrollTrigger; G.registerPlugin(ST);
+  const SPL = window.SplitText || null, SCR = window.ScrambleTextPlugin || null, FL = window.Flip || null;
+  if (SPL) G.registerPlugin(SPL); if (SCR) G.registerPlugin(SCR); if (FL) G.registerPlugin(FL);
+  const split = (el, type, o) => { if (!SPL || !el) return null; try { return SPL.create(el, Object.assign({ type }, o || {})); } catch (e) { return null; } };
+  const mob = innerWidth <= 760;
+
+  // Seção de zoom (fixada): a foto central cresce até ocupar a tela, as laterais voam para fora
+  const zc = split($('.z-cap h2'), 'lines', { mask: 'lines' });
+  const zt = G.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.zoom', start: 'top top', end: '+=230%', pin: true, scrub: 1, anticipatePin: 1 } });
+  zt.to('.z-head', { autoAlpha: 0, y: -70, scale: .9, duration: .22, ease: 'power2.in' }, 0)
+    .fromTo('.z-main', { clipPath: mob ? 'inset(34% 12% 18% 12% round 22px)' : 'inset(30% 31% 14% 31% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: .6, ease: 'power2.inOut' }, 0)
+    .fromTo('.zm', { scale: 1.35 }, { scale: 1, duration: .6, ease: 'power2.inOut' }, 0)
+    .to('.zs1', { xPercent: -170, yPercent: -70, scale: 1.6, rotate: -8, autoAlpha: 0, duration: .5, ease: 'power2.in' }, .02)
+    .to('.zs2', { xPercent: 170, yPercent: -90, scale: 1.6, rotate: 8, autoAlpha: 0, duration: .5, ease: 'power2.in' }, .02)
+    .to('.zs3', { xPercent: -160, yPercent: 100, scale: 1.6, rotate: 6, autoAlpha: 0, duration: .5, ease: 'power2.in' }, .02)
+    .to('.zs4', { xPercent: 180, yPercent: 80, scale: 1.6, rotate: -6, autoAlpha: 0, duration: .5, ease: 'power2.in' }, .02)
+    .to('.z-shade', { opacity: 1, duration: .2 }, .56)
+    .set('.z-cap', { opacity: 1 }, .62)
+    .from(zc ? zc.lines : '.z-cap h2', { yPercent: 110, autoAlpha: zc ? 1 : 0, stagger: .05, duration: .2, ease: 'power3.out' }, .62)
+    .from('.z-cap p', { autoAlpha: 0, y: 24, duration: .16, ease: 'power3.out' }, .74)
+    .to({}, { duration: .14 }, .9);
+
+  // Como funciona: rolagem horizontal fixada
+  const track = $('.how-track');
+  const dist = () => Math.max(0, track.scrollWidth - innerWidth);
+  const hTween = G.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.how', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1 } });
+  G.to('.how-bar i', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.how', start: 'top top', end: () => '+=' + dist(), scrub: 1, invalidateOnRefresh: true } });
+  if (!RM) $$('.step').forEach(s => G.from(s, { y: 70, rotate: 5, opacity: .2, ease: 'power2.out', scrollTrigger: { trigger: s, containerAnimation: hTween, start: 'left 98%', end: 'left 62%', scrub: true } }));
+
+  // Abertura
+  const hc = split($('#heroT'), 'chars');
+  html.classList.remove('js-wait');
+  if (!RM) {
+    const tl = G.timeline({ delay: .1 });
+    tl.from('.hero .badge', { y: 18, autoAlpha: 0, duration: .8, ease: 'power3.out' })
+      .from(hc ? hc.chars : '#heroT', { yPercent: 110, rotateX: -75, autoAlpha: 0, transformOrigin: '50% 100%', stagger: .045, duration: 1.15, ease: 'expo.out' }, '-=.45')
+      .from('#heroS', { autoAlpha: 0, y: 14, duration: .8, ease: 'power3.out' }, '-=.75')
+      .from('.hero-low > *', { autoAlpha: 0, y: 26, stagger: .12, duration: .9, ease: 'power3.out' }, '-=.55');
+    if (SCR) tl.to('#heroS', { duration: 1.6, scrambleText: { text: $('#heroS').textContent, chars: 'ecoplaverdsfutrnm', speed: .45 } }, 1.0);
+  }
+  const ht = G.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: 1 } });
+  ht.to('.hero-a', { yPercent: -12, scale: .88, autoAlpha: 0, ease: 'power1.in', duration: .2 }, 0)
+    .to('.hero-low', { y: -50, autoAlpha: 0, ease: 'power1.in', duration: .15 }, 0)
+    .fromTo('.hero-m', { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, ease: 'power2.out', duration: .12 }, .22)
+    .to('.hero-m', { autoAlpha: 0, y: -40, ease: 'power2.in', duration: .1 }, .5)
+    .fromTo('.hero-b', { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, ease: 'power2.out', duration: .12 }, .62)
+    .to({}, { duration: .2 }, .8);
+  const heroBg = () => ({ trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 });
+  G.to('.b1', { yPercent: 35, xPercent: 12, ease: 'none', scrollTrigger: heroBg() });
+  G.to('.b2', { yPercent: -30, xPercent: -8, ease: 'none', scrollTrigger: heroBg() });
+  G.to('.b3', { yPercent: -45, ease: 'none', scrollTrigger: heroBg() });
+
+  G.to('.prog', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .3 } });
+
+  // Títulos com máscara por linha e parágrafos
+  if (!RM) {
+    $$('.rl').forEach(h => { const s = split(h, 'lines', { mask: 'lines' }); G.from(s ? s.lines : h, { yPercent: s ? 110 : 30, autoAlpha: s ? 1 : 0, duration: 1.2, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: h, start: 'top 86%', once: true } }); });
+    $$('.rv').forEach(el => G.from(el, { y: 28, autoAlpha: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } }));
+  }
+
+  // Manifesto: palavras acendem com o scroll
+  $$('.scrub').forEach(el => { const s = split(el, 'words'); G.fromTo(s ? s.words : el, { opacity: .14 }, { opacity: 1, stagger: .08, ease: 'none', scrollTrigger: { trigger: el, start: 'top 78%', end: 'bottom 45%', scrub: 1 } }); });
+  G.fromTo('.mani-leaf', { rotate: -25, yPercent: 20 }, { rotate: 35, yPercent: -25, ease: 'none', scrollTrigger: { trigger: '.mani', start: 'top bottom', end: 'bottom top', scrub: 1 } });
+
+  // Recursos
+  $$('.feat').forEach(sec => {
+    if (!RM) {
+      const tl = G.timeline({ scrollTrigger: { trigger: $('.ft', sec), start: 'top 82%', once: true } });
+      tl.from($('.tag', sec), { autoAlpha: 0, x: -24, duration: .7, ease: 'power3.out' })
+        .from($('.lead', sec), { autoAlpha: 0, y: 24, duration: .9, ease: 'power3.out' }, '-=.35')
+        .from($$('.ticks li', sec), { autoAlpha: 0, x: -24, stagger: .09, duration: .7, ease: 'power3.out' }, '-=.6');
+    }
+    $$('.call', sec).forEach((c, j) => G.fromTo(c, { y: 90 + j * 30 }, { y: -90 - j * 40, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: 1 } }));
+  });
+
+  // Espaços de foto: revelação, parallax e inclinação
+  $$('.slot').forEach(sl => {
+    const inn = $('.slot-in', sl); G.set(inn, { transformPerspective: 1000 });
+    if (!RM) G.fromTo(sl, { autoAlpha: 0, y: 70, scale: .9 }, { autoAlpha: 1, y: 0, scale: 1, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: sl, start: 'top 90%', once: true } });
+    G.fromTo(inn, { y: 40 }, { y: -40, ease: 'none', scrollTrigger: { trigger: sl, start: 'top bottom', end: 'bottom top', scrub: 1 } });
+    if (HOVER && !RM) {
+      const rx = G.quickTo(inn, 'rotationX', { duration: .9, ease: 'power3' }), ry = G.quickTo(inn, 'rotationY', { duration: .9, ease: 'power3' });
+      sl.addEventListener('pointermove', e => { const r = sl.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - .5) * 12); rx(-((e.clientY - r.top) / r.height - .5) * 10); });
+      sl.addEventListener('pointerleave', () => { rx(0); ry(0); });
+    }
+  });
+
+  if (!RM) G.from('.bcard', { y: 80, autoAlpha: 0, stagger: .1, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.ben-grid', start: 'top 85%', once: true } });
+
+  // Galeria em mosaico: entrada em cascata
+  if (!RM) G.from('.gi', { y: 80, autoAlpha: 0, duration: 1.1, ease: 'expo.out', stagger: { each: .06, from: 'start' }, scrollTrigger: { trigger: '.ggrid', start: 'top 85%', once: true } });
+
+  // Faixa de palavras com inclinação pela velocidade
+  const mq = () => ({ trigger: '.mq', start: 'top bottom', end: 'bottom top', scrub: 1 });
+  G.fromTo('.mq-a', { xPercent: 0 }, { xPercent: -32, ease: 'none', scrollTrigger: mq() });
+  G.fromTo('.mq-b', { xPercent: -32 }, { xPercent: 0, ease: 'none', scrollTrigger: mq() });
+  if (!RM) {
+    const sk = G.quickTo('.mq-row', 'skewX', { duration: .7, ease: 'power3' }); let skT;
+    ST.create({ trigger: '.mq', start: 'top bottom', end: 'bottom top', onUpdate: s => { sk(G.utils.clamp(-10, 10, s.getVelocity() / -260)); clearTimeout(skT); skT = setTimeout(() => sk(0), 140); } });
+  }
+
+  // Telas, dúvidas e lançamento
+  if (!RM) G.from('.shot', { y: 90, autoAlpha: 0, stagger: .08, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.gal-row', start: 'top 88%', once: true } });
+  if (!RM) G.from('.qa', { y: 40, autoAlpha: 0, stagger: .07, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: '.faq-l', start: 'top 85%', once: true } });
+  const sc = split($('#soon'), 'chars');
+  if (!RM) G.from(sc ? sc.chars : '#soon', { yPercent: 110, rotate: 10, autoAlpha: 0, stagger: .05, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '#soon', start: 'top 85%', once: true } });
+  G.fromTo('.rings', { scale: .7, rotate: -20 }, { scale: 1.1, rotate: 10, ease: 'none', scrollTrigger: { trigger: '.launch', start: 'top bottom', end: 'bottom top', scrub: 1 } });
+
+  // Botões magnéticos e cursor
+  if (HOVER && !RM) {
+    $$('.mag').forEach(b => {
+      const xT = G.quickTo(b, 'x', { duration: .6, ease: 'elastic.out(1,.45)' }), yT = G.quickTo(b, 'y', { duration: .6, ease: 'elastic.out(1,.45)' });
+      b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); xT((e.clientX - r.left - r.width / 2) * .3); yT((e.clientY - r.top - r.height / 2) * .4); });
+      b.addEventListener('pointerleave', () => { xT(0); yT(0); });
+    });
+    const cur = $('.cur'), cx = G.quickTo(cur, 'x', { duration: .35, ease: 'power3' }), cy = G.quickTo(cur, 'y', { duration: .35, ease: 'power3' });
+    addEventListener('pointermove', e => { cur.classList.add('on'); cx(e.clientX); cy(e.clientY); });
+    document.addEventListener('pointerover', e => cur.classList.toggle('big', !!e.target.closest('a,button,label,.bx,.gw,.bcard')));
+    document.addEventListener('pointerleave', () => cur.classList.remove('on'));
+  }
+  ST.refresh();
+  addEventListener('load', () => ST.refresh());
+}
+ECO.ready.then(() => { try { start(); } catch (e) { html.classList.remove('js-wait'); console.error(e); } });
+})();
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const ECO = window.ECO, G = window.gsap || null, RM = ECO.RM;
+const cv = document.getElementById('gl');
+const MOB = () => innerWidth <= 760;
+let rd = null;
+try { rd = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { cv.remove(); }
+
+if (rd) {
+  rd.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+  rd.setClearColor(0x000000, 0);
+  rd.toneMapping = THREE.ACESFilmicToneMapping; rd.toneMappingExposure = 1.0;
+  const scene = new THREE.Scene();
+  const pm = new THREE.PMREMGenerator(rd);
+  scene.environment = pm.fromScene(new RoomEnvironment(rd), .04).texture; pm.dispose();
+  const cam = new THREE.PerspectiveCamera(30, 1, .1, 100); cam.position.z = 10;
+  const TANF = Math.tan(THREE.MathUtils.degToRad(15));
+  scene.add(new THREE.AmbientLight(0xffffff, .3));
+  const key = new THREE.DirectionalLight(0xffffff, 2.3); key.position.set(3, 5, 7); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xbaf5cf, 2.8); rim.position.set(-6, 2, -4); scene.add(rim);
+  const fill = new THREE.DirectionalLight(0xfff3e0, .9); fill.position.set(-4, -3, 6); scene.add(fill);
+
+  /* ---------- Tela do iPhone: captura real + moldura + Dynamic Island ---------- */
+  const S3W = 640, S3H = 1335;
+  function compose(img, c) {
+    c.width = S3W; c.height = S3H;
+    const g = c.getContext('2d'), b = 13, aw = S3W - 2 * b, ah = S3H - 2 * b;
+    g.fillStyle = '#050605'; g.fillRect(0, 0, S3W, S3H);
+    g.save(); ECO.rr(g, b, b, aw, ah, 70); g.clip();
+    if (img) { const r = Math.max(aw / img.naturalWidth, ah / img.naturalHeight), w = img.naturalWidth * r, h = img.naturalHeight * r; g.drawImage(img, b + (aw - w) / 2, b + (ah - h) / 2, w, h); }
+    else { g.fillStyle = '#0a2c1e'; g.fillRect(b, b, aw, ah); ECO.drawSym(g, 'logo', S3W / 2 - 90, S3H / 2 - 90, 180); }
+    g.restore();
+    g.fillStyle = '#000'; ECO.rr(g, S3W / 2 - 92, b + 18, 184, 52, 26); g.fill();
+    return c;
+  }
+  const texs = ECO.SHOTS3D.map(() => { const t = new THREE.CanvasTexture(compose(null, document.createElement('canvas'))); t.anisotropy = 4; return t; });
+  ECO.SHOTS3D.forEach((src, i) => { const im = new Image(); im.decoding = 'async'; im.onload = () => { compose(im, texs[i].image); texs[i].needsUpdate = true; }; im.src = src; });
+  const scrM = new THREE.ShaderMaterial({
+    uniforms: { tA: { value: texs[0] }, tB: { value: texs[0] }, p: { value: 0 }, glare: { value: .5 } },
+    vertexShader: 'varying vec2 vUv;varying float vNz;void main(){vUv=uv;vNz=normal.z;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+    fragmentShader: 'uniform sampler2D tA;uniform sampler2D tB;uniform float p;uniform float glare;varying vec2 vUv;varying float vNz;' +
+      'void main(){if(vNz<0.5)discard;vec3 a=texture2D(tA,vUv).rgb;vec3 b=texture2D(tB,vUv).rgb;float y=1.0-vUv.y;float e=mix(-0.16,1.0,p);' +
+      'float m=1.0-smoothstep(e,e+0.16,y);vec3 c=mix(a,b,m);float ln=(1.0-smoothstep(0.0,0.06,abs(y-e-0.08)))*(1.0-abs(p*2.0-1.0));' +
+      'c+=vec3(0.55,1.0,0.7)*ln*0.35;float g=1.0-smoothstep(0.0,0.22,abs(vUv.x*0.8-vUv.y*0.45-glare+0.2));c+=g*0.06;gl_FragColor=vec4(c,1.0);}',
+    side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4
+  });
+  let curS = -1, tw = null;
+  function setScreen(s) {
+    if (s === curS) return;
+    const first = curS < 0; curS = s; const u = scrM.uniforms;
+    if (first || RM || !G) { u.tA.value = texs[s]; u.p.value = 0; return; }
+    if (tw) { tw.kill(); u.tA.value = u.tB.value; }
+    u.tB.value = texs[s]; u.p.value = 0;
+    tw = G.to(u.p, { value: 1, duration: 1, ease: 'power2.inOut', onComplete: () => { u.tA.value = texs[s]; u.p.value = 0; tw = null; } });
+  }
+
+  /* ---------- iPhone 17 Pro Max cinza (modelo glTF enviado) ---------- */
+  const root = new THREE.Group(), bob = new THREE.Group(); root.add(bob); scene.add(root); root.visible = false;
+  let ready = false;
+  const imgTex = src => { const t = new THREE.Texture(); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; const im = new Image(); im.onload = () => { t.image = im; t.needsUpdate = true; }; im.src = src; return t; };
+  const P0 = window.ECO_PHONE;
+  if (P0) {
+    const lensTex = imgTex(P0.lens), portTex = imgTex(P0.port);
+    const lc = document.createElement('canvas'); lc.width = 640; lc.height = 360;
+    const logoTex = new THREE.CanvasTexture(lc); logoTex.flipY = false; logoTex.colorSpace = THREE.SRGBColorSpace;
+    { const li = new Image(); li.onload = () => { lc.getContext('2d').drawImage(li, 320 - 140, 40, 280, 280); logoTex.needsUpdate = true; }; li.src = 'img/marca/logo.png'; }
+    const GRAY = { body: [0x74787d, .92, .3], back: [0x8a8e93, .4, .46], plat: [0x7e8287, .88, .32], inlay: [0x5d6166, .35, .5] };
+    const ROLE = { 'Material.051': 'body', 'Material.033': 'body', 'Material.055': 'body', 'Material.036': 'body', 'Material.035': 'body', 'Material.034': 'body', 'Material.037': 'body', 'Material.050': 'back', 'Material.038': 'plat', 'Material.049': 'inlay' };
+    const LENS = new Set(['Material.042', 'Material.053', 'Material.052']);
+    try {
+      const s = atob(P0.glb), u8 = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u8[i] = s.charCodeAt(i);
+      new GLTFLoader().parse(u8.buffer, '', gltf => {
+        const model = gltf.scene;
+        model.traverse(o => {
+          if (!o.isMesh) return;
+          const m = o.material, n = m.name;
+          if (n === 'Material.061') {
+            const geo = o.geometry; geo.computeBoundingBox(); const bb = geo.boundingBox, p = geo.attributes.position, uv = new Float32Array(p.count * 2);
+            for (let i = 0; i < p.count; i++) { uv[i * 2] = (p.getX(i) - bb.min.x) / (bb.max.x - bb.min.x); uv[i * 2 + 1] = (p.getY(i) - bb.min.y) / (bb.max.y - bb.min.y); }
+            geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); o.material = scrM; o.renderOrder = 2; return;
+          }
+          if (n === 'Apple-Logo.001') { o.material = new THREE.MeshBasicMaterial({ map: logoTex, transparent: true, toneMapped: false, side: THREE.DoubleSide, depthWrite: false }); return; }
+          if (LENS.has(n)) { m.map = lensTex; m.needsUpdate = true; }
+          if (n === 'Material.059') { m.map = portTex; m.needsUpdate = true; }
+          const r = GRAY[ROLE[n]]; if (r) { m.color.setHex(r[0]); m.metalness = r[1]; m.roughness = r[2]; }
+          if (n === 'Material.049') o.position.z -= .0015;
+        });
+        bob.add(model); ready = true; root.visible = true;
+      }, err => console.error(err));
+    } catch (e) { console.error(e); }
+  }
+
+  /* ---------- Folhas 3D: textura desenhada, balanço de vento e desfoque de profundidade na GPU ---------- */
+  const atlas = document.createElement('canvas'); atlas.width = atlas.height = 1024;
+  (function drawLeaves() {
+    const g = atlas.getContext('2d'), W = 180, Hh = 358;
+    const shapes = [
+      p => { p.moveTo(0, Hh / 2); p.bezierCurveTo(W * .62, Hh * .24, W * .56, -Hh * .3, 0, -Hh / 2); p.bezierCurveTo(-W * .56, -Hh * .3, -W * .62, Hh * .24, 0, Hh / 2); },
+      p => { p.moveTo(0, Hh / 2); p.bezierCurveTo(W * .44, Hh * .2, W * .36, -Hh * .26, 0, -Hh / 2); p.bezierCurveTo(-W * .36, -Hh * .26, -W * .44, Hh * .2, 0, Hh / 2); },
+      p => { p.moveTo(0, Hh * .44); p.bezierCurveTo(W * .78, Hh * .36, W * .62, -Hh * .46, 0, -Hh / 2); p.bezierCurveTo(-W * .62, -Hh * .46, -W * .78, Hh * .36, 0, Hh * .44); },
+      p => { p.moveTo(0, Hh / 2); p.bezierCurveTo(W * .72, Hh * .12, W * .32, -Hh * .36, -W * .06, -Hh / 2); p.bezierCurveTo(-W * .56, -Hh * .2, -W * .5, Hh * .3, 0, Hh / 2); }
+    ];
+    shapes.forEach((fn, t) => {
+      const cx = (t % 2) * 512 + 256, cy = Math.floor(t / 2) * 512 + 256;
+      g.save(); g.translate(cx, cy);
+      const p = new Path2D(); fn(p);
+      g.save(); g.clip(p);
+      const lg = g.createLinearGradient(0, Hh / 2, 0, -Hh / 2); lg.addColorStop(0, '#b9b9b9'); lg.addColorStop(.55, '#ececec'); lg.addColorStop(1, '#ffffff');
+      g.fillStyle = lg; g.fillRect(-W, -Hh, W * 2, Hh * 2);
+      const sh = g.createRadialGradient(-W * .2, -Hh * .1, 10, 0, 0, Hh * .62); sh.addColorStop(0, 'rgba(255,255,255,.35)'); sh.addColorStop(1, 'rgba(0,0,0,.16)');
+      g.fillStyle = sh; g.fillRect(-W, -Hh, W * 2, Hh * 2);
+      g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 4; g.beginPath(); g.moveTo(0, Hh / 2); g.quadraticCurveTo(t === 3 ? W * .1 : 0, 0, t === 3 ? -W * .05 : 0, -Hh / 2 + 8); g.stroke();
+      g.strokeStyle = 'rgba(0,0,0,.13)'; g.lineWidth = 2.2;
+      for (let k = 1; k <= 7; k++) { const y = Hh / 2 - k * Hh / 8.2; for (const sgn of [-1, 1]) { g.beginPath(); g.moveTo(0, y); g.quadraticCurveTo(sgn * W * .2, y - 18, sgn * W * .42, y - 46); g.stroke(); } }
+      g.strokeStyle = 'rgba(0,0,0,.22)'; g.lineWidth = 7; g.stroke(p);
+      g.restore();
+      g.strokeStyle = '#9a9a9a'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(0, Hh / 2 - 6); g.quadraticCurveTo(4, Hh / 2 + 16, -6, Hh / 2 + 30); g.stroke();
+      g.restore();
+    });
+  })();
+  const atlasTex = new THREE.CanvasTexture(atlas); atlasTex.anisotropy = 4;
+  const NL = MOB() ? 12 : 22;
+  const pg = new THREE.PlaneGeometry(.5, 1, 4, 8);
+  const lgeo = new THREE.InstancedBufferGeometry(); lgeo.index = pg.index; lgeo.setAttribute('position', pg.getAttribute('position')); lgeo.setAttribute('uv', pg.getAttribute('uv')); lgeo.instanceCount = NL;
+  const aBase = new Float32Array(NL * 3), aRot = new Float32Array(NL * 4), aMisc = new Float32Array(NL * 4), aTint = new Float32Array(NL * 3);
+  const tints = [[.30, .62, .40], [.20, .48, .31], [.47, .75, .53], [.62, .82, .66], [.80, .71, .54], [.55, .74, .38], [.36, .66, .46]];
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  for (let i = 0; i < NL; i++) {
+    const near = i % 8 === 0, far = !near && i % 3 === 0;
+    const z = near ? rnd(1.6, 3.4) : far ? rnd(-9, -5.5) : rnd(-5, -.5);
+    let x = rnd(-1, 1); if (near || z > -1.5) x = (x < 0 ? -1 : 1) * rnd(.6, 1);
+    aBase.set([x, Math.random(), z], i * 3);
+    aRot.set([rnd(0, 6.28), rnd(0, 6.28), rnd(0, 6.28), rnd(.25, .6) * (Math.random() < .5 ? -1 : 1)], i * 4);
+    aMisc.set([near ? rnd(.55, .8) : far ? rnd(.55, .85) : rnd(.3, .5), .25 + .7 * (z + 9) / 12.4, i % 4, near ? rnd(2.6, 3.3) : far ? rnd(1.8, 2.6) : rnd(0, .5)], i * 4);
+    aTint.set(tints[i % tints.length], i * 3);
+  }
+  lgeo.setAttribute('aBase', new THREE.InstancedBufferAttribute(aBase, 3));
+  lgeo.setAttribute('aRot', new THREE.InstancedBufferAttribute(aRot, 4));
+  lgeo.setAttribute('aMisc', new THREE.InstancedBufferAttribute(aMisc, 4));
+  lgeo.setAttribute('aTint', new THREE.InstancedBufferAttribute(aTint, 3));
+  const leafM = new THREE.ShaderMaterial({
+    uniforms: { uMap: { value: atlasTex }, uTime: { value: 0 }, uScroll: { value: 0 }, uViewH: { value: innerHeight }, uTanF: { value: TANF }, uCamZ: { value: 10 }, uAspect: { value: 1 }, uWind: { value: 0 }, uOp: { value: .92 } },
+    vertexShader: `attribute vec3 aBase;attribute vec4 aRot;attribute vec4 aMisc;attribute vec3 aTint;
+uniform float uTime,uScroll,uViewH,uTanF,uCamZ,uAspect,uWind;
+varying vec2 vUv;varying vec3 vTint;varying float vShade,vBlur,vType,vK;
+mat3 rX(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}
+mat3 rY(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}
+mat3 rZ(float a){float c=cos(a),s=sin(a);return mat3(c,s,0.,-s,c,0.,0.,0.,1.);}
+void main(){
+  float d=uCamZ-aBase.z,lh=2.*uTanF*d,lw=lh*uAspect,span=lh*1.4,t=uTime,sp=aRot.w;
+  float y=aBase.y*span+uScroll*(lh/uViewH)*aMisc.y-t*.04*(.5+aMisc.y);
+  y=mod(y,span)-span*.5;
+  float sway=sin(t*.9+sp*13.)*(.35+uWind*.9);
+  vec3 c=vec3(aBase.x*lw*.5+sin(t*.45+sp*9.)*.35*aMisc.x,y,aBase.z);
+  float k=1.+aMisc.w*.14;
+  vec3 p=position*vec3(k,k,1.);
+  p.z+=p.y*p.y*(.45+.2*sin(t*1.4+sp*7.))-abs(p.x)*.4;
+  p*=aMisc.x;
+  mat3 R=rZ(aRot.z+t*sp*.5+sway*.5)*rY(aRot.y+t*sp*.8+sway)*rX(aRot.x+t*sp*.6+uWind*.6);
+  vec3 n=normalize(R*vec3(0.,0.,1.));
+  vShade=.66+.34*abs(dot(n,normalize(vec3(.4,.8,.6))));
+  vUv=uv;vTint=aTint;vBlur=aMisc.w;vType=aMisc.z;vK=k;
+  gl_Position=projectionMatrix*viewMatrix*vec4(c+R*p,1.);
+}`,
+    fragmentShader: `uniform sampler2D uMap;uniform float uOp;varying vec2 vUv;varying vec3 vTint;varying float vShade,vBlur,vType,vK;
+void main(){
+  float col=mod(vType,2.),row=floor(vType/2.);
+  vec2 q=vec2(.5+(vUv.x-.5)*.352*vK,.5+(vUv.y-.5)*.7*vK);
+  vec4 tx=texture2D(uMap,vec2((col+q.x)*.5,(1.-row+q.y)*.5),vBlur);
+  if(tx.a<.02)discard;
+  gl_FragColor=vec4(tx.rgb*vTint*vShade,tx.a*uOp*(1.-vBlur*.08));
+}`,
+    transparent: true, depthWrite: false, side: THREE.DoubleSide
+  });
+  const leaves = new THREE.Mesh(lgeo, leafM); leaves.frustumCulled = false; leaves.renderOrder = 1; scene.add(leaves);
+
+  /* ---------- Poses do celular por seção: [x, y, giroY, giroX, giroZ, escala] ---------- */
+  const T2 = Math.PI * 2, PI = Math.PI;
+  const P = {
+    heroA: { d: [0, -.6, -.32, .14, 0, .95], m: [0, -.6, -.25, .12, 0, 1] },
+    heroB: { d: [0, -.02, PI - .28, .1, -.05, 1.12], m: [0, -.2, PI - .2, .08, -.04, 1.05] },
+    heroC: { d: [0, -.02, T2 - .22, .05, .03, 1], m: [0, -.22, T2 - .15, .05, 0, .95] },
+    out: { d: [.25, 2.05, T2 + .8, .5, .3, .82], m: [0, 2.1, T2 + .8, .5, .3, .85] },
+    launch: { d: [.44, 0, 2 * T2 - .3, .06, 0, 1.04], m: [0, .38, 2 * T2 - .2, .05, 0, 1], fx: 1 },
+    foot: { d: [.44, 1.25, 2 * T2 + .6, .35, .2, .9], m: [0, 1.4, 2 * T2 + .6, .3, .2, .9], fx: 1 }
+  };
+  const SCR = { heroA: 0, heroB: 0, heroC: 1, out: 1, launch: 2, foot: 2 };
+  const stopEls = [...document.querySelectorAll('[data-pose]')].filter(el => P[el.dataset.pose]);
+  let stops = [];
+  function measure() {
+    const sy = scrollY;
+    stops = stopEls.map(el => {
+      const r = el.getBoundingClientRect(), k = el.dataset.pose; let fx = null;
+      if (P[k].fx) { const f = document.querySelector('.launch .fp'), fr = f && f.getBoundingClientRect(); if (fr && fr.width) fx = (fr.left + fr.width / 2 - innerWidth / 2) / (innerWidth / 2); }
+      return { y: r.top + sy + r.height / 2, k, fx };
+    }).sort((a, b) => a.y - b.y);
+  }
+  const pv = (s, mob) => { const v = (mob ? P[s.k].m : P[s.k].d).slice(); if (!mob && s.fx !== null) v[0] = s.fx; return v; };
+  function target() {
+    const mob = MOB(), mid = scrollY + innerHeight / 2;
+    let i = 0; while (i < stops.length && stops[i].y <= mid) i++;
+    if (i === 0) return { v: pv(stops[0], mob), s: SCR[stops[0].k] };
+    if (i === stops.length) return { v: pv(stops[i - 1], mob), s: SCR[stops[i - 1].k] };
+    const a = stops[i - 1], b = stops[i], va = pv(a, mob), vb = pv(b, mob);
+    let t = (mid - a.y) / ((b.y - a.y) || 1); t = Math.min(1, Math.max(0, (t - .08) / .84)); t = t * t * (3 - 2 * t);
+    return { v: va.map((x, j) => x + (vb[j] - x) * t), s: SCR[(t < .5 ? a : b).k] };
+  }
+  measure();
+  if (window.ScrollTrigger) window.ScrollTrigger.addEventListener('refresh', measure);
+  addEventListener('load', measure); ECO.ready.then(measure); setInterval(measure, 2000);
+
+  /* ---------- Loop com mola (movimento fluido, levemente elástico) ---------- */
+  const keys = ['x', 'y', 'ry', 'rx', 'rz', 's'];
+  const cur = { x: 0, y: -2.8, ry: -3.6, rx: .7, rz: .35, s: .55 }, vel = { x: 0, y: 0, ry: 0, rx: 0, rz: 0, s: 0 };
+  const K = 26, C = 2 * .72 * Math.sqrt(K);
+  const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches && !RM) addEventListener('pointermove', e => { ptr.tx = e.clientX / innerWidth * 2 - 1; ptr.ty = e.clientY / innerHeight * 2 - 1; });
+  function size() { const w = cv.clientWidth || innerWidth, h = cv.clientHeight || innerHeight; rd.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); leafM.uniforms.uAspect.value = cam.aspect; leafM.uniforms.uViewH.value = h; measure(); }
+  size(); let rT, lastW = innerWidth; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if (MOB() && Math.abs(innerWidth - lastW) < 2) { measure(); return; } lastW = innerWidth; size(); }, 120); });
+  let last = performance.now() / 1000, lastSY = scrollY, wind = 0;
+  function frame() {
+    const now = performance.now() / 1000, dt = Math.min(.05, now - last); last = now;
+    const sy = scrollY, sv = Math.abs(sy - lastSY) / Math.max(dt, .001); lastSY = sy;
+    wind += (Math.min(1.4, sv / 1600) - wind) * Math.min(1, dt * 3);
+    const lu = leafM.uniforms; lu.uTime.value = RM ? 0 : now; lu.uScroll.value = sy; lu.uWind.value = RM ? 0 : wind;
+    if (ready) {
+      const T = target();
+      if (RM) keys.forEach((k, j) => { cur[k] = T.v[j]; });
+      else { const n = Math.max(1, Math.ceil(dt / (1 / 120))), h = dt / n; for (let s = 0; s < n; s++) keys.forEach((k, j) => { const a = K * (T.v[j] - cur[k]) - C * vel[k]; vel[k] += a * h; cur[k] += vel[k] * h; }); }
+      setScreen(T.s);
+      const vh = 2 * TANF * cam.position.z, vw = vh * cam.aspect;
+      const base = MOB() ? Math.min(vh * .46, vw * .54 / .486) : Math.min(vh * .62, vw * .3 / .486);
+      ptr.x += (ptr.tx - ptr.x) * .05; ptr.y += (ptr.ty - ptr.y) * .05;
+      root.position.set(cur.x * vw / 2, cur.y * vh / 2, 0);
+      root.rotation.set(cur.rx + ptr.y * .1, cur.ry + ptr.x * .18, cur.rz);
+      root.scale.setScalar(base * cur.s);
+      root.visible = Math.abs(cur.y) < 1.7;
+      if (!RM) { bob.position.y = Math.sin(now * 1.1) * .012 + Math.sin(now * .53) * .008; bob.rotation.z = Math.sin(now * .8) * .015; bob.rotation.x = Math.sin(now * .6) * .02; }
+      scrM.uniforms.glare.value = .5 + Math.sin(root.rotation.y) * .9 + root.rotation.x * .6;
+    }
+    rd.render(scene, cam);
+  }
+  if (G) G.ticker.add(frame); else { const loop = () => { frame(); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+}
+</script>
+</body>
+</html>
