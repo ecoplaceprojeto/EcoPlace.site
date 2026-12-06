@@ -1,0 +1,52 @@
+  const leafM = new THREE.ShaderMaterial({
+    uniforms: { uMap: { value: atlasTex }, uTime: { value: 0 }, uScroll: { value: 0 }, uViewH: { value: innerHeight }, uTanF: { value: TANF }, uCamZ: { value: 10 }, uAspect: { value: 1 }, uWind: { value: 0 }, uOp: { value: .92 } },
+    vertexShader: `attribute vec3 aBase;attribute vec4 aRot;attribute vec4 aMisc;attribute vec3 aTint;
+uniform float uTime,uScroll,uViewH,uTanF,uCamZ,uAspect,uWind;
+varying vec2 vUv;varying vec3 vTint;varying float vShade,vBlur,vType,vK;
+mat3 rX(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}
+mat3 rY(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}
+mat3 rZ(float a){float c=cos(a),s=sin(a);return mat3(c,s,0.,-s,c,0.,0.,0.,1.);}
+void main(){
+  float d=uCamZ-aBase.z,lh=2.*uTanF*d,lw=lh*uAspect,span=lh*1.4,t=uTime,sp=aRot.w;
+  float y=aBase.y*span+uScroll*(lh/uViewH)*aMisc.y-t*.04*(.5+aMisc.y);
+  y=mod(y,span)-span*.5;
+  float sway=sin(t*.9+sp*13.)*(.35+uWind*.9);
+  vec3 c=vec3(aBase.x*lw*.5+sin(t*.45+sp*9.)*.35*aMisc.x,y,aBase.z);
+  float k=1.+aMisc.w*.14;
+  vec3 p=position*vec3(k,k,1.);
+  p.z+=p.y*p.y*(.45+.2*sin(t*1.4+sp*7.))-abs(p.x)*.4;
+  p*=aMisc.x;
+  mat3 R=rZ(aRot.z+t*sp*.5+sway*.5)*rY(aRot.y+t*sp*.8+sway)*rX(aRot.x+t*sp*.6+uWind*.6);
+  vec3 n=normalize(R*vec3(0.,0.,1.));
+  vShade=.66+.34*abs(dot(n,normalize(vec3(.4,.8,.6))));
+  vUv=uv;vTint=aTint;vBlur=aMisc.w;vType=aMisc.z;vK=k;
+  gl_Position=projectionMatrix*viewMatrix*vec4(c+R*p,1.);
+}`,
+    fragmentShader: `uniform sampler2D uMap;uniform float uOp;varying vec2 vUv;varying vec3 vTint;varying float vShade,vBlur,vType,vK;
+void main(){
+  float col=mod(vType,2.),row=floor(vType/2.);
+  vec2 q=vec2(.5+(vUv.x-.5)*.352*vK,.5+(vUv.y-.5)*.7*vK);
+  vec4 tx=texture2D(uMap,vec2((col+q.x)*.5,(1.-row+q.y)*.5),vBlur);
+  if(tx.a<.02)discard;
+  gl_FragColor=vec4(tx.rgb*vTint*vShade,tx.a*uOp*(1.-vBlur*.08));
+}`,
+    transparent: true, depthWrite: false, side: THREE.DoubleSide
+  });
+  const leaves = new THREE.Mesh(lgeo, leafM); leaves.frustumCulled = false; scene.add(leaves);
+
+  function size() { const w = cv.clientWidth || innerWidth, h = cv.clientHeight || innerHeight; rd.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); leafM.uniforms.uAspect.value = cam.aspect; leafM.uniforms.uViewH.value = h; }
+  size(); let rT, lastW = innerWidth;
+  addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if (MOB() && Math.abs(innerWidth - lastW) < 2) return; lastW = innerWidth; size(); }, 120); });
+  let last = performance.now() / 1000, lastSY = scrollY, wind = 0;
+  function frame() {
+    const now = performance.now() / 1000, dt = Math.min(.05, now - last); last = now;
+    const sy = scrollY, sv = Math.abs(sy - lastSY) / Math.max(dt, .001); lastSY = sy;
+    wind += (Math.min(1.4, sv / 1600) - wind) * Math.min(1, dt * 3);
+    const lu = leafM.uniforms; lu.uTime.value = RM ? 0 : now; lu.uScroll.value = sy; lu.uWind.value = RM ? 0 : wind;
+    rd.render(scene, cam);
+  }
+  if (G) G.ticker.add(frame); else { const loop = () => { frame(); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+}
+</script>
+</body>
+</html>
